@@ -8,17 +8,19 @@ import "bootstrap/dist/css/bootstrap.min.css";
 import "./css/styles.css"
 import AllReducer from './reducers';
 import { createStore } from 'redux';
+import { HashRouter } from "react-router-dom";
+
 
 const store = createStore(AllReducer)
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>
-    <BrowserRouter>
+    <HashRouter>
       <Provider store={store}>
         <App />
       </Provider>
-    </BrowserRouter>
+    </HashRouter>
   </React.StrictMode>
 );
 
