@@ -15,7 +15,7 @@ function App() {
        <Routes>
         <Route path="/login/" element={ <Login /> }/>
         <Route path="/register/" element={ <Register /> }/>
-        <Route path="/" element={ <Home /> }/>
+        <Route exact  path="/" element={ <Home /> }/>
         <Route path="/upload/" element={ <Upload />  }/>
         <Route path="/user/:userId/" element={ <UserProfile />  }/>
         <Route path="/image/" element={ <ImageUpload />  }/>
