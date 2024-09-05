@@ -2,7 +2,7 @@ import {useSelector, useDispatch} from 'react-redux'
 import { setSrotbyNewest, setSrotbyLikes, setSrotbyViews, setSrotbytag} from '../actions';
 import React, { useState, useEffect } from "react";
 import axios from 'axios';
-
+import { useNavigate } from 'react-router-dom';
 
 
 
@@ -14,17 +14,20 @@ function Sidebar(){
 
     const dispatch = useDispatch();
     const sortbyState = useSelector(state => state.sortby)
+    const navigate = useNavigate();
+
 
     const [tags, setTags] = useState([]);
     const [isLoading, setIsLoading] = useState(false);
 
 
     const handleNavigateToUsers = () => {
-        window.location.href = `/users/`
+        window.location = `/users/`
     };
 
     const handleNavigateToExplore = () => {
-        window.location.href = `/videos/explore/`
+        window.location.href = "/videos/explore/"
+        // navigate("/videos/explore/")
     };
 
 

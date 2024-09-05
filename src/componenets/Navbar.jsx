@@ -55,7 +55,7 @@ function Navbarx(props){
     };
 
     const handleNavigateHome = () => {
-        window.location.href = `/home/`
+        window.location.href = `/`
     };
 
 

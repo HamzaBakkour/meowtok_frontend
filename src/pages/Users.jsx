@@ -42,7 +42,7 @@ function Users(){
             {
                 searchBarState.search === '' ?
                 <UsersArea 
-                fetchAPI={process.env.REACT_APP_BASE_URL + "/v1/user/all"}
+                fetchAPI={process.env.REACT_APP_BASE_URL + "/user/all"}
                 numItemsInit={20}
                 numItemsOnScroll={20}
                 />

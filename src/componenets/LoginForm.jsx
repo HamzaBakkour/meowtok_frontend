@@ -16,6 +16,11 @@ function LoginForm(){
 
     const userActions = useUserActions();
 
+    const handleNavigateSignup = () => {
+        window.location.href = `/register/`
+    };
+
+
     const handleSubmit = (event) => {
         setError(null)
         setEmailError(null)
@@ -84,6 +89,7 @@ function LoginForm(){
                     className="btn btn-primary text-center border rounded-0"
                     type="button"
                     style={{ fontFamily: '"Hachi Maru Pop", serif', marginTop: 22 }}
+                    onClick={handleNavigateSignup}
                     >
                     Sign up
                     </button>

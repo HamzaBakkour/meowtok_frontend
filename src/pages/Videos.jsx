@@ -9,7 +9,7 @@ function Videos(){
     if (videoStream === "explore")
         return(
             <VideoStream
-            fetchAPI={process.env.REACT_APP_BASE_URL + "/v1/video/explore"}
+            fetchAPI={process.env.REACT_APP_BASE_URL + "/video/explore"}
             numItemsInit={10}
             startIndex = {0}
             loadedItems ={[]}
