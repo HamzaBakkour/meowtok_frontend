@@ -1,0 +1,34 @@
+import React from "react";
+import { Route, Routes } from "react-router-dom";
+import Login  from "./pages/Login";
+import Register from "./pages/Register";
+import Home from "./pages/Home";
+import Upload from "./pages/Upload";
+import UserProfile from "./pages/UserProfile";
+import ImageUpload from "./componenets/ImageUpload";
+import Users from "./pages/Users";
+import Videos from "./pages/Videos";
+
+function App() {
+  return (
+
+       <Routes>
+        <Route path="/login/" element={ <Login /> }/>
+        <Route path="/register/" element={ <Register /> }/>
+        <Route path="/home/" element={ <Home /> }/>
+        <Route path="/upload/" element={ <Upload />  }/>
+        <Route path="/user/:userId/" element={ <UserProfile />  }/>
+        <Route path="/image/" element={ <ImageUpload />  }/>
+        <Route path="/users/" element={ <Users />  }/>
+        <Route path="/videos/:videoStream" element={ <Videos />  }/>
+      </Routes>
+
+  );
+}
+
+
+
+export default App;
+
+
+
