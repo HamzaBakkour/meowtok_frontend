@@ -21,10 +21,8 @@ function VideoStream(props){
     const [fetchingMore, setFetchingMore] = useState(false);
     const [ dataLimitReached, setDataLimitReached ] = useState(false)
 
-
     console.log("fetchAPI: ", fetchAPI)
     console.log("loadedItems: ", loadedItems)
-
 
     useEffect(() => {
     if(items.length > 0){
@@ -44,9 +42,6 @@ function VideoStream(props){
     getData();
     }, []);
 
-
-
-
     const fetchMoreVideos = async () => {
         if (loadedItems.length !== 0){
             if (loadedItems.length < 10){
@@ -63,7 +58,6 @@ function VideoStream(props){
             console.log("XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX LIMIT REACHED")
             setDataLimitReached(true)
         }
-        console.log("response2: ", response)
         setItems([...items, ...response.data.results]);
         } catch (error) {
         console.log(error);
@@ -71,11 +65,8 @@ function VideoStream(props){
         setFetchingMore(false);
     };
 
-
-
-
-
     const hanldeOnWheel = (e) => {
+        console.log("touch event ", e)
         if(fetchingMore){return}
 
             if(e.deltaY < 0 ){
@@ -93,25 +84,21 @@ function VideoStream(props){
         
     }
 
-
-
     if(isLoading){return}
-
 
     if (((index + 4) > items.length) && !fetchingMore && !dataLimitReached){fetchMoreVideos();}
     console.log(index, items.length)
-
-
-
 
     return(
             <div
                 id="videos-stream-container"
                 className="container-fluid d-flex flex-column justify-content-center align-items-center"
-                style={{ height: "100vh", overflow: "hidden", background: "black" }}
-            >
-
-
+                style={{ height: "100vh",
+                overflow: "hidden",
+                background: "black",
+                overscrollBehavior: "none",
+                touchAction: "pan-down"
+            }}>
             {(numIterate === 0 ) && <VideoStreamVideo video_srource=
             {process.env.REACT_APP_S3_BUCKET_URL + items[index]?.video_path_on_s3}
             username = {items[index]?.uploaded_by['username']}
@@ -122,8 +109,6 @@ function VideoStream(props){
             tags = {items[index]?.tags}
             onMouseWheel={hanldeOnWheel}
             />}
-
-
             {(numIterate === 1 ) && <VideoStreamVideo video_srource=
             {process.env.REACT_APP_S3_BUCKET_URL + items[index]?.video_path_on_s3}
             username = {items[index]?.uploaded_by['username']}
@@ -134,8 +119,6 @@ function VideoStream(props){
             tags = {items[index]?.tags}
             onMouseWheel={hanldeOnWheel}
             />}
-
-
             {(numIterate === 2 )  && <VideoStreamVideo video_srource=
             {process.env.REACT_APP_S3_BUCKET_URL + items[index]?.video_path_on_s3}
             username = {items[index]?.uploaded_by['username']}

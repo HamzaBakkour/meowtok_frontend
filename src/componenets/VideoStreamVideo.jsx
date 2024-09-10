@@ -3,15 +3,14 @@ import { useState, useEffect } from "react";
 import CommentsPanel from "./CommentsPanel";
 import Modal from 'react-bootstrap/Modal';
 import { getUser } from "../hooks/user.actions";
-
-
-
+import { useSwipeable } from 'react-swipeable';
 
 
 
 function sleep(ms) {
     return new Promise(resolve => setTimeout(resolve, ms));
   }
+
 
 
 function VideoStreamVideo(props){
@@ -27,6 +26,13 @@ function VideoStreamVideo(props){
         onMouseWheel,
         } = props;
 
+        const handlers = useSwipeable({
+            // onSwiped: (eventData) => console.log("User Swiped!", eventData),
+            onSwipedUp: (eventData) => onMouseWheel(eventData),
+            onSwipedDown: (eventData) => onMouseWheel(eventData),
+
+
+          });
 
         const userActions = useUserActions();
 
@@ -102,6 +108,16 @@ function VideoStreamVideo(props){
             sleep(100).then(()=> {setSleepFor100ms(false)})
             if (sleepFor100ms){return}
 
+
+
+            const handleMapMove = (e) => {
+                console.log(e.touches);
+            };
+
+
+
+
+
                 return(
                     <>
                                     {/* Video //////////////////////////////////////////////////////////////*/}
@@ -109,11 +125,12 @@ function VideoStreamVideo(props){
                                     id="video-content"
                                     width={560}
                                     height={315}
-                                    style={{ height: "90vh", width: "100%" }}
+                                    style={{ height: "90vh", width: "100%"}}
                                     controlsList="nofullscreen nodownload"
                                     controls={true}
                                     autoPlay={true}
                                     onWheel={onMouseWheel}
+                                    {...handlers}
                                     >
                                         
                                     <source
@@ -122,12 +139,13 @@ function VideoStreamVideo(props){
                                     />
                                     </video>
                     
-                    
                                     {/* User pic and username //////////////////////////////////////////////////////////////*/}
                                     <div
                                     id="videos-profilepic-username"
                                     className="d-flex flex-column justify-content-start align-items-center"
-                                    style={{ position: "fixed" }}
+                                    style={{ position: "fixed"}}
+
+
                                     >
                                     <img
                                         className="rounded-circle"
@@ -437,6 +455,7 @@ function VideoStreamVideo(props){
                                         </div>
                                     </div>
                                     </Modal>
+
                                 </>
                     
                         )
