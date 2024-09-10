@@ -27,6 +27,13 @@ function UserProfile(){
     const [disableFileInput, setDisableFileInput] = useState(false);
 
 
+    const [errorModal, setErrorModal] = useState(false);
+    const [errorModalMessage, setErrorModalMessage] = useState("");
+    const [errorModalTitle, setErrorModalTitle] = useState("");
+    const handleErrorModalClose = () => {setErrorModal(false); setModalShow(false)}
+
+
+
     const handleModalClose = () => setModalShow(false);
     const handleModalProfilePicShow = () => {
                                             if(userId !== user?.id) return;
@@ -82,14 +89,25 @@ function UserProfile(){
             e.preventDefault();
             setDisableFileInput(true)
 
-            userActions.edit({"profile_pic": e.target.files[0]}).catch((err) => console.log("in doSubmit, edit. Err: ", err))
+            userActions.edit({"profile_pic": e.target.files[0]}, userId)
             .then( () => {
                 setModalShow(false);
                 window.location.reload();
                 setDisableFileInput(false)
-
             }
             )
+            .catch((err) => {
+                if (err.response['data'] === "Email not verified"){
+                    setErrorModalTitle("Email not verified!")
+                    setErrorModalMessage("upload a profile picture")
+                    setErrorModal(true)
+                    setDisableFileInput(false)
+                }
+                else{
+                    setDisableFileInput(false)
+                    console.log(err)
+                }
+            })
         };
 
 
@@ -97,14 +115,25 @@ function UserProfile(){
             e.preventDefault();
             setDisableFileInput(true)
 
-            userActions.edit({"background_pic": e.target.files[0]}).catch((err) => console.log("in doSubmit, edit. Err: ", err))
+            userActions.edit({"background_pic": e.target.files[0]}, userId)
             .then( () => {
                 setModalShow(false);
                 window.location.reload();
                 setDisableFileInput(false)
-
             }
             )
+            .catch((err) => {
+                if (err.response['data'] === "Email not verified"){
+                    setErrorModalTitle("Email not verified!")
+                    setErrorModalMessage("upload a backgournd picture")
+                    setErrorModal(true)
+                    setDisableFileInput(false)
+                }
+                else{
+                    setDisableFileInput(false)
+                    console.log(err)
+                }
+            })
         };
 
 
@@ -395,6 +424,80 @@ function UserProfile(){
             }
 
         </div>
+
+
+
+
+
+
+        <Modal
+                                size="md"
+                                aria-labelledby="contained-modal-title-vcenter"
+                                centered
+                                show={errorModal}
+                                onHide={handleErrorModalClose}
+                                animation={false}>
+
+                                    <div className="modal-dialog modal-dialog-centered" role="html"
+                                        style={{width: "100%", height: "100%", marginTop: 0, marginBottom: 0}}>
+                                        <div className="modal-content">
+                                        <div className="modal-header">
+                                            <h4
+                                            className="modal-title"
+                                            style={{ fontFamily: '"Hachi Maru Pop", serif' }}
+                                            >
+                                            {errorModalTitle}
+                                            </h4>
+                                            <button
+                                            className="btn-close"
+                                            type="button"
+                                            aria-label="Close"
+                                            data-bs-dismiss="modal"
+                                            onClick={handleErrorModalClose}
+                                            />
+                                        </div>
+                                        <div className="modal-body">
+                                            <p style={{ fontFamily: '"Hachi Maru Pop", serif' }}>
+                                            verify your email to be able to {errorModalMessage}.
+                                            we have sent you a verification email.
+                                            check your spam if you do not see it in inbox.
+                                            </p>
+                                        </div>
+                                        <div className="modal-footer">
+                                            <button
+                                            className="btn btn-primary border rounded-0 border-0"
+                                            type="button"
+                                            style={{ fontFamily: '"Hachi Maru Pop", serif' }}
+                                            onClick={handleErrorModalClose}
+                                            >
+                                            close
+                                            </button>
+                                        </div>
+                                        </div>
+                                    </div>
+                                </Modal>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     </div>
 </>
 )

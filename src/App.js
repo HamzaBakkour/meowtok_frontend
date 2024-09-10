@@ -8,11 +8,12 @@ import UserProfile from "./pages/UserProfile";
 import ImageUpload from "./componenets/ImageUpload";
 import Users from "./pages/Users";
 import Videos from "./pages/Videos";
-// x
+import PasswordReset from "./pages/PasswordReset";
+
 function App() {
   return (
 
-       <Routes>
+      <Routes>
         <Route path="/login/" element={ <Login /> }/>
         <Route path="/register/" element={ <Register /> }/>
         <Route exact  path="/" element={ <Home /> }/>
@@ -21,6 +22,7 @@ function App() {
         <Route path="/image/" element={ <ImageUpload />  }/>
         <Route path="/users/" element={ <Users />  }/>
         <Route path="/videos/:videoStream" element={ <Videos />  }/>
+        <Route path="/passwordreset/:token" element={ <PasswordReset />  }/>
       </Routes>
 
   );

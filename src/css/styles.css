@@ -126,7 +126,7 @@
 }
 
 
-#background-video {
+/* #background-video {
   position: fixed;
   right: 0;
   bottom: 0;
@@ -134,7 +134,7 @@
   min-height: 100%;
   object-fit: initial;
   z-index: -1;
-}
+} */
 
 #comments-container {
   position: fixed;
@@ -637,6 +637,31 @@
   }
 }
 
+@media (min-width: 0px) {
+  #password-reset-form {
+    padding-left: 50px;
+    padding-right: 50px;
+  }
+}
 
+@media (min-width: 992px) {
+  #password-reset-form {
+    padding-left: 150px;
+    padding-right: 150px;
+  }
+}
 
+@media (min-width: 1200px) {
+  #password-reset-form {
+    padding-left: 300px;
+    padding-right: 300px;
+  }
+}
+
+@media (min-width: 1400px) {
+  #password-reset-form {
+    padding-left: 400px;
+    padding-right: 400px;
+  }
+}
 

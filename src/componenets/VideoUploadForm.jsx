@@ -1,9 +1,10 @@
 import React, { useState, useEffect   } from "react"; 
 import ReactPlayer from "react-player";
-import { Form, Button } from "react-bootstrap";
+import { Button } from "react-bootstrap";
 import  axiosService  from "../helpers/axios"
 import AWS from "aws-sdk";
 import { getUser } from "../hooks/user.actions";
+import Modal from 'react-bootstrap/Modal';
 
 
 function VideoUploadForm(){
@@ -18,12 +19,21 @@ function VideoUploadForm(){
 
     const [progressBar, setProgressBar] = useState(null)
 
+    const [showModal, setShowModal] = useState(false);
+    const [modalMessage, setModalMessage] = useState("");
+    const [modalTitle, setModalTitle] = useState("");
+
+
+    const handleModalClose = () => setShowModal(false);
+
+
     const handleSubmit = (event) => {
         event.preventDefault();
         const user = getUser();
         if (!user) {
-            console.log("!user error")
-            // navigate("/login");
+            setModalTitle("Not logged in!")
+            setModalMessage("upload a video")
+            setShowModal(true)
             return
         }
         const videouploadform = event.currentTarget;
@@ -44,7 +54,6 @@ function VideoUploadForm(){
                     .map(item => item.trim()),
         };
 
-        console.log('data.tags: ', data.tags)
 
         axiosService
             .post("/video/create_record", data)
@@ -52,16 +61,28 @@ function VideoUploadForm(){
             uploadFile(res.data.id, user.id);
             })
             .catch((err) =>{
-            console.log("err in handleSubmit: ", err)
+            console.log("Terr: ", err)
+            console.log(err.response['data'])
+            if (err.response['data'] === "Email not verified") {
+                setModalTitle("Email not verified!")
+                setModalMessage("upload a video")
+                setShowModal(true)
+            }
+            else{
+                console.log("err in handleSubmit: ", err)
+            }
             })
         };
+
 
         const uploadFile = async (video_record_id, uploaded_by_id) => {
             const S3_BUCKET = "funnyshop-backend-media";
             const REGION = "eu-north-1";
+
+
             AWS.config.update({
-                accessKeyId: "AKIASI3WKSOPVP3B7OWI",
-                secretAccessKey: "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",
+                    accessKeyId: process.env.REACT_APP_AWS_ACCESS_KEY_ID,
+                    secretAccessKey: process.env.REACT_APP_AWS_SECRET_ACCESS_KEY,
             });
             const s3 = new AWS.S3({
                 params: { Bucket: S3_BUCKET },
@@ -287,6 +308,70 @@ function VideoUploadForm(){
                 </form>
                 </div>
             </div>
+
+
+
+
+
+
+
+                                <Modal
+                                size="md"
+                                aria-labelledby="contained-modal-title-vcenter"
+                                centered
+                                show={showModal}
+                                // show={true}
+                                onHide={handleModalClose}
+                                animation={false}>
+
+                                    <div className="modal-dialog modal-dialog-centered" role="html"
+                                        style={{width: "100%", height: "100%", marginTop: 0, marginBottom: 0}}>
+                                        <div className="modal-content">
+                                        <div className="modal-header">
+                                            <h4
+                                            className="modal-title"
+                                            style={{ fontFamily: '"Hachi Maru Pop", serif' }}
+                                            >
+                                            {modalTitle}
+                                            </h4>
+                                            <button
+                                            className="btn-close"
+                                            type="button"
+                                            aria-label="Close"
+                                            data-bs-dismiss="modal"
+                                            onClick={handleModalClose}
+                                            />
+                                        </div>
+                                        <div className="modal-body">
+                                            <p style={{ fontFamily: '"Hachi Maru Pop", serif' }}>
+                                            verify your email to be able to {modalMessage}.
+                                            we have sent you a verification email.
+                                            check your spam if you do not see it in inbox.
+                                            </p>
+                                        </div>
+                                        <div className="modal-footer">
+                                            <button
+                                            className="btn btn-primary border rounded-0 border-0"
+                                            type="button"
+                                            style={{ fontFamily: '"Hachi Maru Pop", serif' }}
+                                            onClick={handleModalClose}
+                                            >
+                                            close
+                                            </button>
+                                        </div>
+                                        </div>
+                                    </div>
+                                </Modal>
+
+
+
+
+
+
+
+
+
+
             </div>
     );
 

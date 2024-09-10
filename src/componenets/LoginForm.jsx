@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { useUserActions } from "../hooks/user.actions";
-
+import axios from "axios";
+import Modal from 'react-bootstrap/Modal';
 
 
 function LoginForm(){
@@ -13,12 +14,34 @@ function LoginForm(){
     const [error, setError] = useState(null)
     const [emailError, setEmailError] = useState(null)
     const [passwordError, setPasswordError] = useState(null)
+    const [showPasswordRest, setShowPasswordRest] = useState(false)
+    const [resetEmail, setResetEmail] = useState("")
+    const [resetEmailError, setResetEmailError] = useState("")
+
+    const [showModal, setShowModal] = useState(false);
+    const handleModalClose = () => setShowModal(false);
+
 
     const userActions = useUserActions();
 
     const handleNavigateSignup = () => {
         window.location.href = `/register/`
     };
+
+    const handleOnShowPWReset = () =>{
+        if (showPasswordRest){setShowPasswordRest(false)}
+        else{setShowPasswordRest(true)}
+        setResetEmailError("")
+    }
+
+    const handleOnResetLinkSupmit = (event) => {
+        event.preventDefault();
+        setResetEmailError("")
+        axios.post( process.env.REACT_APP_BASE_URL + "/auth/password_reset/", {email: resetEmail})
+        .then(()=> setShowModal(true))
+        .catch((err) => setResetEmailError(err.response?.data['email']))
+    }
+
 
 
     const handleSubmit = (event) => {
@@ -55,8 +78,8 @@ function LoginForm(){
                 console.log("errMessage: ", err.message)
             }
         });
-
     };
+
 
     return(
             <div className="d-flex flex-column align-items-center">
@@ -118,7 +141,7 @@ function LoginForm(){
                     <input
                         className="border rounded-0 form-control has-validation"
                         id="enter-email-input"
-                        type="text"
+                        type="email"
                         onChange={(e) => setForm({ ...form, email: e.target.value })}
                         placeholder="Enter your email address"
                         style={{
@@ -154,11 +177,98 @@ function LoginForm(){
                     Login
                     </button>
                     {error && <div className="text-center" style={{marginTop: 10, color: "red"}}> <small>{error}</small> </div>}
+                    
+                    <p class="mt-4">
+                        <a class="link" onClick={handleOnShowPWReset} href="#" style={{fontFamily: '"Hachi Maru Pop", serif', fontSize:15, color: "black"}}>
+                            forgeot your password?
+                        </a>
+                    </p>
                     </form>
-                </div>
-                </div>
-            </div>
 
+                    {showPasswordRest &&
+                        <div className=" mt-4">
+                        <p style={{fontFamily: '"Hachi Maru Pop", serif', fontSize:13, color: "black"}}>
+                            Enter your email address to receive a reset link
+                        </p>
+                        <form className="d-flex flex-row" onSubmit={handleOnResetLinkSupmit}>
+                                <input
+                                className="border form-control rounded-0 has-validation"
+                                id="enter-email-input"
+                                type="email"
+                                onChange={(e) => setResetEmail(e.target.value)}
+                                placeholder="Enter email"
+                                style={{
+                                textAlign: "center",
+                                fontSize: 14,
+                                }}
+                                required
+                                />
+                                <button
+                                className="btn btn-primary text-center border rounded-0 "
+                                type="submit"
+                                style={{
+                                    fontFamily: '"Hachi Maru Pop", serif',
+                                    fontSize: 13,
+                                    width: "50%"
+                                    }}
+                                >
+                                Send link
+                                </button>
+                        </form>
+                        {resetEmailError && <small className="mt-2 text-danger">
+                                                {resetEmailError}
+                                            </small>
+                        }
+                    </div>
+                    }
+                </div>
+                </div>
+
+
+                <Modal
+                                    size="md"
+                                    aria-labelledby="contained-modal-title-vcenter"
+                                    centered
+                                    show={showModal}
+                                    onHide={handleModalClose} animation={false}>
+
+                                    <div className="modal-dialog modal-dialog-centered" role="html"
+                                        style={{width: "100%", height: "100%", marginTop: 0, marginBottom: 0}}>
+                                        <div className="modal-content">
+                                        <div className="modal-header">
+                                            <h4
+                                            className="modal-title"
+                                            style={{ fontFamily: '"Hachi Maru Pop", serif' }}
+                                            >
+                                            Email sent!
+                                            </h4>
+                                            <button
+                                            className="btn-close"
+                                            type="button"
+                                            aria-label="Close"
+                                            data-bs-dismiss="modal"
+                                            onClick={handleModalClose}
+                                            />
+                                        </div>
+                                        <div className="modal-body">
+                                            <p style={{ fontFamily: '"Hachi Maru Pop", serif' }}>
+                                            We have sent you an email with a password reset link. Check your spam if you do not find the email in your inbox.
+                                            </p>
+                                        </div>
+                                        <div className="modal-footer">
+                                            <button
+                                            className="btn btn-primary border rounded-0 border-0"
+                                            type="button"
+                                            style={{ fontFamily: '"Hachi Maru Pop", serif' }}
+                                            onClick={handleModalClose}
+                                            >
+                                            close
+                                            </button>
+                                        </div>
+                                        </div>
+                                    </div>
+                                    </Modal>
+            </div>
     )
 }
 

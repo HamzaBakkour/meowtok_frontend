@@ -11,7 +11,8 @@ function CommentsPanel(props){
         setShowCommentsOff,
         video_id,
         showModal,
-        modalMessage
+        modalMessage,
+        modalTitle
     } = props;
 
     const user = getUser();
@@ -21,14 +22,16 @@ function CommentsPanel(props){
     const [ commentUnderEditing, setCommentUnderEditing ] = useState("")
     const [ editedComment, setEditedComment ] = useState("")
 
+
+    
     const userActions = useUserActions()
 
 
     const onCommentSubmit = () => {
         const postService = userActions.commentoAxios()
         if(!postService){
-            console.log("Must be logged in to comment on a video")
             showModal(true)
+            modalTitle("Not logged in")
             modalMessage(" comment on a video")
             return
         }
@@ -41,7 +44,13 @@ function CommentsPanel(props){
             setComment('')
             setCommented(true)
         })
-        .catch((err) => console.log(err))
+        .catch((err) => {
+            if (err.response['data'] === "Email not verified") {
+                modalTitle("Email not verified!")
+                modalMessage("verify your email to be able to comment on a video. we have sent you a verification email. check your spam if you do not see it in inbox.")
+                showModal(true)
+            }            
+        })
     }
 
 

@@ -14,8 +14,6 @@ function sleep(ms) {
   }
 
 
-
-
 function VideoStreamVideo(props){
 
     const {
@@ -36,8 +34,11 @@ function VideoStreamVideo(props){
         const [isLiking, setIsLiking] = useState(null);
         const [sleepFor100ms, setSleepFor100ms] = useState(true);
         const [showComments, setShowComments] = useState(false);
+
         const [showModal, setShowModal] = useState(false);
         const [modalMessage, setModalMessage] = useState("");
+        const [modalTitle, setModalTitle] = useState("");
+
 
         const setShowCommentsOff = () => {setShowComments(false);}
         const handleModalClose = () => setShowModal(false);
@@ -46,7 +47,8 @@ function VideoStreamVideo(props){
             const postService = userActions.likeVideoAxios()
             if(!postService){
                 console.log("Must be logged in to like video")
-                setModalMessage(" like a video")
+                setModalTitle("Not logged in!")
+                setModalMessage("you must be logged in to like a video")
                 setShowModal(true)
                 return
             }
@@ -89,7 +91,8 @@ function VideoStreamVideo(props){
             const handleNavigateToUploadPage = () => {
                 const user = getUser();
                 if(!user){
-                setModalMessage(" upload a video")
+                setModalTitle("Not logged in!")
+                setModalMessage("you must be logged in to upload a video")
                 setShowModal(true)
                 return
                 }
@@ -354,6 +357,7 @@ function VideoStreamVideo(props){
                                         video_id={video_id}
                                         showModal = {setShowModal}
                                         modalMessage = {setModalMessage}
+                                        modalTitle = {setModalTitle}
                                         />}
 
 
@@ -375,7 +379,7 @@ function VideoStreamVideo(props){
                                             className="modal-title"
                                             style={{ fontFamily: '"Hachi Maru Pop", serif' }}
                                             >
-                                            Not logged in!
+                                            {modalTitle}
                                             </h4>
                                             <button
                                             className="btn-close"
@@ -387,10 +391,14 @@ function VideoStreamVideo(props){
                                         </div>
                                         <div className="modal-body">
                                             <p style={{ fontFamily: '"Hachi Maru Pop", serif' }}>
-                                            you must be logged in to {modalMessage}
+                                            {modalMessage}
                                             </p>
                                         </div>
                                         <div className="modal-footer">
+                                        
+
+                                            {modalTitle !== "Email not verified!" &&
+                                            <>
                                             <button
                                             className="btn btn-primary border rounded-0 border-0"
                                             type="button"
@@ -416,6 +424,7 @@ function VideoStreamVideo(props){
                                             >
                                             register
                                             </button>
+                                            </>}
                                             <button
                                             className="btn btn-primary border rounded-0 border-0"
                                             type="button"
@@ -428,18 +437,6 @@ function VideoStreamVideo(props){
                                         </div>
                                     </div>
                                     </Modal>
-
-
-
-
-
-
-
-
-
-
-
-
                                 </>
                     
                         )

@@ -62,7 +62,7 @@ function RegisterForm(){
                         console.log("typeof", typeof(errMessage["password"][0]))
                     }
                     catch(err){}
-                console.log("errMessage: ", err.message)
+                // console.log("errMessage: ", err.message)
             }
         });
         };
@@ -106,10 +106,10 @@ function RegisterForm(){
                     />
                     {
                         usernameError && 
-                        <div style={{ marginTop: 0, width: "100%", marginRight: "-20px" }}>
+                        <div style={{ marginTop: 0, width: "100%" }}>
                         <small>
                             <span style={{ color: "rgb(255, 0, 0)" }}>
-                            {usernameError}
+                            <ul><li>{usernameError}</li></ul>
                             </span>
                         </small>
                         </div>
@@ -138,10 +138,10 @@ function RegisterForm(){
                     />
                     {
                         emailError && 
-                        <div style={{ marginTop: 0, width: "100%", marginRight: "-20px" }}>
+                        <div style={{ marginTop: 0, width: "100%"}}>
                         <small>
                             <span style={{ color: "rgb(255, 0, 0)" }}>
-                            {emailError}
+                            <ul><li>{emailError}</li></ul>
                             </span>
                         </small>
                         </div>
@@ -171,10 +171,12 @@ function RegisterForm(){
 
                     {
                         passwordError && 
-                        <div style={{ marginTop: 0, width: "100%", marginRight: "-20px" }}>
+                        <div style={{ marginTop: 0, width: "250px"}}>
                         <small>
                             <span style={{ color: "rgb(255, 0, 0)" }}>
-                            {passwordError[0].replace("this field", "password")}
+                            <ul>
+                            {passwordError.map((err) => { return<li>{err}<br/></li> })}
+                            </ul>
                             </span>
                         </small>
                         </div>
@@ -218,7 +220,7 @@ function RegisterForm(){
                     </button>
                     {
                         error && 
-                        <div style={{ marginTop: 0, width: "100%", marginRight: "-20px" }}>
+                        <div style={{ marginTop: 0, width: "100%"}}>
                         <small>
                             <span style={{ color: "rgb(255, 0, 0)" }}>
                             {error}
