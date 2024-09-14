@@ -5,13 +5,11 @@ import { useNavigate } from "react-router-dom";
 import { setSrotbytag} from '../actions';
 import { useDispatch} from 'react-redux'
 
-// xx
 
-function VideoCard(props){
+function    VideoCard(props){
     const { video_source,
         title,
         tags,
-        loadingFromUserPage,
         user_name,
         user_pic,
         user_id,
@@ -52,12 +50,14 @@ function VideoCard(props){
     return(
             <div
             className="d-flex flex-column justify-content-start align-items-center"
+            id="video-card"
+
             style={{
             height: "auto",
             width: "auto",
             padding: 0,
             paddingBottom: 0,
-            marginRight: loadingFromUserPage ? 80 : 40,
+            marginRight:  40,
             marginBottom: 50}}>
 
                 {/* Card /////////////////////////////////////////////////////*/}

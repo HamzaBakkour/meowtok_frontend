@@ -2,11 +2,12 @@ import { Link } from "react-router-dom";
 import { Navbar} from "react-bootstrap";
 import Button from 'react-bootstrap/Button';
 import { getUser } from "../hooks/user.actions";
-import { toggleOffcanvasOn  } from '../actions';
-import { toggleSearchBarOn, toggleSearchBarOff, setSearchValue} from '../actions';
+import { toggleSearchBarOn, toggleSearchBarOff, setSearchValue, toggleOffcanvasOn} from '../actions';
 import React, { useState, useEffect } from "react";
 import {useDispatch, useSelector} from 'react-redux'
-
+import Image from 'react-bootstrap/Image';
+import Dropdown from 'react-bootstrap/Dropdown';
+import { useUserActions } from "../hooks/user.actions";
 
 function useMediaQuery(query) {
     const [matches, setMatches] = useState(false);
@@ -37,8 +38,9 @@ function Navbarx(props){
     const [searchFieldValue, setSearchFieldValue] = useState("")
 
 
-
     const user = getUser();
+    const userActions = useUserActions();
+
 
     const handleOnSearchIconClick = () => {
         if (searchBarState.bar){
@@ -69,22 +71,34 @@ function Navbarx(props){
         setSearchFieldValue("")
     }
 
+    const handleNavigateToLogin = () => {
+        window.location.href = "/login/";
+    };
+
+    const handleLogout = () => {
+        userActions.logout()
+        window.location.href = "/";
+    };
 
     const screenWidthTrashpoint = useMediaQuery('(min-width: 576px)');
     
 
-
     return(
             <nav
-            className="navbar fixed-top bg-dark navbar-dark"
-            style={{ color: "rgb(33, 37, 41)"}}>
+            className="navbar fixed-top border-bottom border-2  border-dark"
+            style={{ 
+                backgroundColor: "#fcf5e1",
+                }}>
                 <div className="container-fluid">
                     <Navbar.Brand
                     className="navbar-brand"
                     id="navbar-brand"
                     onClick={handleNavigateHome}
                     style={{
-                    fontFamily: '"Hachi Maru Pop", serif', cursor: "pointer"}}>
+                    fontFamily: '"Hachi Maru Pop", serif',
+                    cursor: "pointer",
+                    fontWeight: "bold",
+                    fontSize: 25}}>
                         MeowTok
                     </Navbar.Brand>
 
@@ -155,39 +169,71 @@ function Navbarx(props){
 
 
                         {
-                        user?.id ?
-                        <img
-                        className="rounded-circle d-none d-sm-none d-md-none d-lg-inline d-xl-inline d-xxl-inline"
-                        style={{ width: 41, height: 40, margin: 0, marginRight: "9%", cursor: "pointer" }}
-                        src={user.profile_pic?.substring(0 , user.profile_pic.lastIndexOf("?"))}
-                        alt={user.username}
-                        onClick={handleNavigateToProfile}/>
-                        :
-                        <Button
-                        className="btn btn-primary btn-lg border-0 rounded-0 d-none d-sm-none d-md-none d-lg-inline d-xl-inline d-xxl-inline"
-                        id="login-btn"
-                        type="button"
-                        as={Link}
-                        to={`/login/`}
-                        style={{
-                        marginLeft: 0,
-                        marginRight: "10%",
-                        paddingRight: 0,
-                        paddingLeft: 0,
-                        fontFamily: '"Hachi Maru Pop", serif',
-                        borderStyle: "none"}}>
-                            Login
-                        </Button>  
+                            user?.id ?
+                            <Dropdown drop={"down-centered"}>
+                                <Dropdown.Toggle 
+                                style={{
+                                padding: 0,
+                                marginRight: "10vw",
+                                border: 0,
+                                background: "transparent"}}>
+                                    <Image
+                                    className="rounded-circle d-none d-sm-none d-md-none d-lg-inline d-xl-inline d-xxl-inline"
+                                    style={{ width: 55, height: 55}}
+                                    src={user.profile_pic?.substring(0 , user.profile_pic.lastIndexOf("?"))}
+                                    alt={user.username}
+                                    />
+                                </Dropdown.Toggle>
+                                <Dropdown.Menu
+                                style={{marginTop: 6,
+                                borderRadius: 0,
+                                borderColor: "black",
+                                borderWidth: "1px",
+                                fontFamily: '"Hachi Maru Pop", serif',
+                                background: "#fcf5e1",
+                                padding: 0
+                                }}>
+                                    <Dropdown.Item id="drop-item"
+                                    className="border border-2  border-dark d-flex flex-column  justify-content-center"
+                                    style={{fontWeight: "bolder",
+                                            textAlign: "center",
+                                            paddingTop: 10,
+                                            paddingBottom: 10,
+                                            height: 80
+                                        }}
+                                    onClick={handleNavigateToProfile}>
+                                        Profile
+                                    </Dropdown.Item>
+
+                                    <Dropdown.Item id="drop-item-logout"
+                                    className="border border-top-0 border-2  border-dark"
+                                    style={{fontWeight: "bolder",
+                                    textAlign: "center",
+                                    marginTop: 0,
+                                    paddingTop: 10,
+                                    paddingBottom: 10}}
+                                    onClick={handleLogout}>
+                                        Logout
+                                    </Dropdown.Item>
+                                </Dropdown.Menu>
+                            </Dropdown>
+                            :
+                            <Button
+                            className="btn btn-primary btn-lg border-0 rounded-0 d-none d-sm-none d-md-none d-lg-inline d-xl-inline d-xxl-inline"
+                            id="login-btn"
+                            type="button"
+                            as={Link}
+                            onClick={handleNavigateToLogin}
+                            style={{
+                            marginLeft: 0,
+                            marginRight: "10%",
+                            paddingRight: 0,
+                            paddingLeft: 0,
+                            fontFamily: '"Hachi Maru Pop", serif',
+                            borderStyle: "none"}}>
+                                Login
+                            </Button>  
                         }
-
-
-
-
-
-
-
-
-
 
 
                     <button className="navbar-toggler d-lg-none d-xl-none d-xxl-none collapsed"

@@ -17,6 +17,7 @@ function useUserActions() {
     folloFromProfilewAxios,
     likeVideoAxios,
     commentoAxios,
+    changeUserPassword
   };
 
   // Login the user
@@ -90,10 +91,21 @@ function useUserActions() {
     }
   }
 
+  function changeUserPassword(){
+    const user = getUser()
+    if (user == null){
+      return false
+    }
+    else{
+      return axiosService
+    }
+  }
+
 
 
   // Edit the user
   function edit(data, userId) {
+    console.log("data: ", data)
     return axiosService
       // .patch(`${baseURL}/user/${userId}/`, data, {
         .patch(process.env.REACT_APP_BASE_URL + `/user/update/${userId}/`, data, {
@@ -138,13 +150,13 @@ function getUser() {
 // Get the access token
 function getAccessToken() {
   const auth = JSON.parse(localStorage.getItem("auth"));
-  return auth.access;
+  return auth?.access;
 }
 
 // Get the refresh token
 function getRefreshToken() {
   const auth = JSON.parse(localStorage.getItem("auth"));
-  return auth.refresh;
+  return auth?.refresh;
 }
 
 // Set the access, token and user property

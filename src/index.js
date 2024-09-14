@@ -18,7 +18,7 @@ root.render(
   <React.StrictMode>
     <BrowserRouter basename={process.env.PUBLIC_URL}>
       <Provider store={store}>
-        <App />
+        <App/>
       </Provider>
     </BrowserRouter>
   </React.StrictMode>

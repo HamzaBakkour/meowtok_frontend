@@ -18,7 +18,10 @@ function Home(){
 
 
     return(
-            <div className="container-fluid d-flex flex-row justify-content-start align-items-start">
+            <div className="container-fluid d-flex flex-row justify-content-start align-items-start"
+            style={{
+                backgroundColor: "#fcf5e1"
+            }}>
                 <Navbarx />
                 <Offcanvasx />
                 {(sortbyState === "newest")? 
@@ -29,30 +32,38 @@ function Home(){
                                             sortbyState= {sortbyState}/> : <></>}
                 {(sortbyState === "likes")?
                                 <VideoArea  fetchAPI={ process.env.REACT_APP_BASE_URL + "/video/sort_by/likes/"}
-                                            numItemsInit={25}
+                                            numItemsInit={10}
                                             numItemsOnScroll={10}
                                             userVideoArea={false}
                                             sortbyState= {sortbyState}/> : <></>}
                 {(sortbyState === "views")?
                                 <VideoArea  fetchAPI= { process.env.REACT_APP_BASE_URL + "/video/sort_by/views/"}
-                                            numItemsInit={25}
+                                            numItemsInit={10}
                                             numItemsOnScroll={10}
                                             userVideoArea={false}
                                             sortbyState= {sortbyState}/> : <></>}
                 {(sortbyState?.sortby === "tag") && numIterate === 0 ?
                                 <VideoArea  fetchAPI={process.env.REACT_APP_BASE_URL + `/video/sort_by/tag/${sortbyState?.tag}`}
-                                            numItemsInit={25}
+                                            numItemsInit={10}
                                             numItemsOnScroll={10}
                                             userVideoArea={false}
                                             sortbyState= {sortbyState}
                                             tag={sortbyState?.tag}/> : <></>}
                 {(sortbyState?.sortby === "tag") && numIterate === 1 ?
                                 <VideoArea  fetchAPI={process.env.REACT_APP_BASE_URL + `/video/sort_by/tag/${sortbyState?.tag}`}
-                                            numItemsInit={25}
+                                            numItemsInit={10}
                                             numItemsOnScroll={10}
                                             userVideoArea={false}
                                             sortbyState= {sortbyState}
                                             tag={sortbyState?.tag}/> : <></>}
+                {/* <div  */}
+                {/* style={{width: 3, */}
+                        {/* color: "black", */}
+                        {/* // height: "100%", */}
+                {/* }} */}
+                {/* /> */}
+
+
                 <Sidebar />
             </div>
         )

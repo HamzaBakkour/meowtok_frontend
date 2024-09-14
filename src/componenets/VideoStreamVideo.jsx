@@ -27,12 +27,12 @@ function VideoStreamVideo(props){
         } = props;
 
         const handlers = useSwipeable({
-            // onSwiped: (eventData) => console.log("User Swiped!", eventData),
             onSwipedUp: (eventData) => onMouseWheel(eventData),
             onSwipedDown: (eventData) => onMouseWheel(eventData),
+            });
 
-
-          });
+        
+        // console.log("X1")
 
         const userActions = useUserActions();
 
@@ -69,6 +69,8 @@ function VideoStreamVideo(props){
 
 
             useEffect(() => {
+                // console.log("X2")
+
                 const postService = userActions.likeVideoAxios()
                 if(!postService){
                     console.log("Must be logged in to like video")
@@ -105,17 +107,7 @@ function VideoStreamVideo(props){
                 window.location.href = `/upload/`
             };
 
-            sleep(100).then(()=> {setSleepFor100ms(false)})
-            if (sleepFor100ms){return}
-
-
-
-            const handleMapMove = (e) => {
-                console.log(e.touches);
-            };
-
-
-
+            sleep(1000).then(()=> {setSleepFor100ms(false)})
 
 
                 return(
@@ -129,7 +121,7 @@ function VideoStreamVideo(props){
                                     controlsList="nofullscreen nodownload"
                                     controls={true}
                                     autoPlay={true}
-                                    onWheel={onMouseWheel}
+                                    onWheel={(e) => (!sleepFor100ms && onMouseWheel(e)) }
                                     {...handlers}
                                     >
                                         

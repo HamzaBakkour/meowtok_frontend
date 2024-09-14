@@ -4,30 +4,39 @@
   right: 0;
 }
 
-#explore-btn {
-  background: #ffffff;
+#sidebar-btn {
+  background: transparent;
 }
 
-#explore-btn:hover {
+#sidebar-btn:hover {
   background: #1c80e4;
 }
 
-#users-btn {
-  background: #ffffff;
-}
-
-#users-btn:hover {
-  background: #1c80e4;
-}
 
 .btn {
-  background: #212529;
+  background: transparent;
+  color: black;
+  border-color: black;
+  border-width: 2px;
+  border-radius: 0;
+  font-size: 18;
+  font-weight: bolder;
+  font-family: "Hachi Maru Pop", serif;
 }
 
 .btn:hover {
   background: #1c80e4;
 }
 
+#drop-item:hover{
+  background: #1c80e4;
+
+}
+
+#drop-item-logout:hover{
+  background: red;
+
+}
 
 #small-tag {
   background: #ffffff;
@@ -37,13 +46,6 @@
   background: #1c80e4;
 }
 
-#tou-btn {
-  background: #ffffff;
-}
-
-#tou-btn:hover {
-  background: #1c80e4;
-}
 
 #enter-email-input::placeholder {
   font-family: "Hachi Maru Pop", serif;
@@ -125,23 +127,16 @@
   z-index: -1;
 }
 
-
-/* #background-video {
-  position: fixed;
-  right: 0;
-  bottom: 0;
-  min-width: 100%;
-  min-height: 100%;
-  object-fit: initial;
-  z-index: -1;
-} */
-
 #comments-container {
   position: fixed;
   bottom: 0;
   z-index: 1;
   object-fit: contain;
 
+}
+
+.dropdown-toggle::after {
+  display: none !important; 
 }
 
 
@@ -279,8 +274,8 @@
 
 @media (min-width: 1011px){
   #sort-by-tag  {
-    padding-right: 12px;
-    padding-left: 12px;
+    padding-right: 11px;
+    padding-left: 11px;
   }
 }
 
@@ -665,3 +660,15 @@
   }
 }
 
+
+@media (min-width: 0px) {
+  #video-card {
+    margin-left: 40px;
+  }
+}
+
+@media (min-width: 640) {
+  #video-card {
+    margin-left: 0px;
+  }
+}
