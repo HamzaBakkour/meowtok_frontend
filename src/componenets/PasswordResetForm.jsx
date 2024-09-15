@@ -1,7 +1,9 @@
     import React, { useState } from "react";
     import axios from "axios";
     import Toaster from "./Toaster";
+    import '../css/stripe.css'
 
+    
     const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
     function PasswordResetForm(props) {

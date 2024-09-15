@@ -8,6 +8,10 @@ import {useDispatch, useSelector} from 'react-redux'
 import Image from 'react-bootstrap/Image';
 import Dropdown from 'react-bootstrap/Dropdown';
 import { useUserActions } from "../hooks/user.actions";
+import Tooltip from 'react-bootstrap/Tooltip';
+import OverlayTrigger from 'react-bootstrap/OverlayTrigger';
+
+
 
 function useMediaQuery(query) {
     const [matches, setMatches] = useState(false);
@@ -80,9 +84,13 @@ function Navbarx(props){
         window.location.href = "/";
     };
 
+
+    const handleNavigateToUpload = () => {
+        window.location.href = "/upload/";
+    };
+
     const screenWidthTrashpoint = useMediaQuery('(min-width: 576px)');
     
-
     return(
             <nav
             className="navbar fixed-top border-bottom border-2  border-dark"
@@ -102,13 +110,12 @@ function Navbarx(props){
                         MeowTok
                     </Navbar.Brand>
 
-
                     
                     {((searchBarState.bar || screenWidthTrashpoint) && withSearchBar) ? 
-                    <div className=" flex-row justify-content-center align-items-center"
+                    
+                    <div className=" flex-row justify-content-center align-items-center border border-2 border-dark"
+                    // style={{marginTop: 100}}
                     id="search-bar">
-                        
-
                         {searchFieldValue && 
                             <svg
                             className="bi bi-x"
@@ -128,15 +135,14 @@ function Navbarx(props){
                         <input 
                         className="border rounded-0"
                         type="text"
-                        style={{ height: 31 }}
+                        style={{ height: 31}}
                         onChange={(e)=>(setSearchFieldValue(e.target.value))}
                         value={searchFieldValue}
                         />
-                        
                         <button
                         className="btn btn-primary btn-sm border rounded-0"
                         type="button"
-                        style={{ fontFamily: '"Hachi Maru Pop", serif' }}
+                        style={{ fontFamily: '"Hachi Maru Pop", serif',background: "#fcf5e1" }}
                         onClick={handleSearchBtnClicked}>
                             search
                         </button>
@@ -148,7 +154,7 @@ function Navbarx(props){
 
                     { withSearchBar &&
                     <svg
-                    className="bi bi-search border rounded"
+                    className="bi bi-search border border-2 border-dark rounded-0"
                     id="search-icon"
                     xmlns="http://www.w3.org/2000/svg"
                     width="1em"
@@ -156,21 +162,45 @@ function Navbarx(props){
                     fill="currentColor"
                     viewBox="0 0 16 16"
                     style={{
-                    fontSize: 32,
-                    background: "#ffffff",
+                    fontSize: 40,
+                    background: "transparent",
                     paddingRight: 5,
                     paddingLeft: 5,
-                    height: 34,
-                    width: 37}}
+                    // height: 34,
+                    // width: "20%"
+                }}
                     onClick={handleOnSearchIconClick}
                     >
                         <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0" />
                     </svg>}
 
 
+
                         {
                             user?.id ?
-                            <Dropdown drop={"down-centered"}>
+                            <Dropdown drop={"down-centered"} className="d-none d-sm-none d-md-none d-lg-inline d-xl-inline d-xxl-inline">
+                                <OverlayTrigger
+                                placement={"left"}
+                                delay={{ show: 250, hide: 400 }}
+                                overlay={
+                                    <Tooltip>
+                                        Upload
+                                    </Tooltip>
+                                }>
+                                    <svg
+                                    className="bi bi-upload border border-2 border-dark p-1"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="1em"
+                                    height="1em"
+                                    fill="currentColor"
+                                    viewBox="0 0 16 16"
+                                    style={{ marginRight: 40, fontSize: 35,cursor: "pointer"}}
+                                    onClick={handleNavigateToUpload}>
+                                        <path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5" />
+                                        <path d="M7.646 1.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1-.708.708L8.5 2.707V11.5a.5.5 0 0 1-1 0V2.707L5.354 4.854a.5.5 0 1 1-.708-.708z" />
+                                    </svg>
+                                </OverlayTrigger>
+
                                 <Dropdown.Toggle 
                                 style={{
                                 padding: 0,
@@ -178,7 +208,7 @@ function Navbarx(props){
                                 border: 0,
                                 background: "transparent"}}>
                                     <Image
-                                    className="rounded-circle d-none d-sm-none d-md-none d-lg-inline d-xl-inline d-xxl-inline"
+                                    className="rounded-circle border border-2 border-dark shadow-lg"
                                     style={{ width: 55, height: 55}}
                                     src={user.profile_pic?.substring(0 , user.profile_pic.lastIndexOf("?"))}
                                     alt={user.username}
@@ -236,7 +266,7 @@ function Navbarx(props){
                         }
 
 
-                    <button className="navbar-toggler d-lg-none d-xl-none d-xxl-none collapsed"
+                    <button className="navbar-toggler d-lg-none d-xl-none d-xxl-none collapsed border border-2 rounded-0 border-dark"
                     onClick={() => dispatch(toggleOffcanvasOn())}>
                         <span className="visually-hidden">Toggle navigation</span>
                         <span className="navbar-toggler-icon" />

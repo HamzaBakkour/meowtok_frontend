@@ -47,11 +47,11 @@ function UserCard(props){
 
 
     return(
-        <div    className="card"
+        <div    className="card border rounded-0 border-2 border-black shadow-lg"
                 id="user-card"
                 style={{
                             width: "315.16px",
-                            // marginRight: 50,
+                            background: "transparent",
                             marginBottom: 50 
                         }}
                 
@@ -59,19 +59,29 @@ function UserCard(props){
             <div className="card-body" style={{ paddingBottom: 11 }}>
                 <div className="row">
                 <div className="col d-flex flex-row justify-content-center align-items-center">
+                    
                     <img
-                    className="rounded-circle"
-                    style={{ width: 80, height: 80, marginRight: 43, cursor: "pointer" }}
+                    className="rounded-circle shadow-sm "
+                    style={{ width: 80, height: 80, marginRight: 43, cursor: "pointer", textAlign: "center" }}
                     src={profile_pic?.substring(0 , profile_pic.lastIndexOf("?"))}
-                    alt={username}
+                    alt={""}
                     onClick={handleNavigateToProfile}
                     />
+
+
+
+
+
+
 
                     {(following && !same_user)  &&
                         <button
                         className="btn btn-primary border rounded-0"
                         type="button"
-                        style={{ fontFamily: '"Hachi Maru Pop", serif' }}
+                        style={{ fontFamily: '"Hachi Maru Pop", serif',
+                                    background: "#4ed472",
+                                    color: "white"
+                         }}
                         onClick={handleOnFollowBtnClick}
                         >
                         Following
@@ -82,7 +92,9 @@ function UserCard(props){
                         <button
                         className="btn btn-primary border rounded-0"
                         type="button"
-                        style={{ fontFamily: '"Hachi Maru Pop", serif' }}
+                        style={{ fontFamily: '"Hachi Maru Pop", serif',
+                                background: "#1c80e4",
+                                color: "white"}}
                         onClick={handleOnFollowBtnClick}
                         >
                         Follow
@@ -102,12 +114,12 @@ function UserCard(props){
                     <small
                     className="text-truncate text-center"
                     style={{
-                        fontFamily: '"Hachi Maru Pop", serif',
-                        overflow: "hidden",
-                        width: 132,
-                        maxWidth: 132
-                    }}
-                    >
+                    fontFamily: '"Hachi Maru Pop", serif',
+                    overflow: "hidden",
+                    width: 132,
+                    maxWidth: 132,
+                    cursor: "pointer"}}
+                    onClick={handleNavigateToProfile}>
                     {username}
                     </small>
                 </div>

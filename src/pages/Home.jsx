@@ -56,14 +56,6 @@ function Home(){
                                             userVideoArea={false}
                                             sortbyState= {sortbyState}
                                             tag={sortbyState?.tag}/> : <></>}
-                {/* <div  */}
-                {/* style={{width: 3, */}
-                        {/* color: "black", */}
-                        {/* // height: "100%", */}
-                {/* }} */}
-                {/* /> */}
-
-
                 <Sidebar />
             </div>
         )

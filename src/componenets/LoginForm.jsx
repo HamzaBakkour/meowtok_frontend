@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { useUserActions } from "../hooks/user.actions";
 import axios from "axios";
 import Modal from 'react-bootstrap/Modal';
-
+import '../css/stripe.css'
 
 function LoginForm(){
 
@@ -82,34 +82,48 @@ function LoginForm(){
 
 
     return(
-            <div className="d-flex flex-column align-items-center">
+        
+            <div id="stripe" className="d-flex flex-column align-items-center" >
+
                 <div
                 id="login-form-row"
-                className="row d-flex flex-column justify-content-start align-items-center align-content-stretch flex-sm-column justify-content-sm-start align-items-sm-center flex-md-column justify-content-md-start align-items-md-center flex-lg-row justify-content-lg-center align-items-lg-start flex-xl-row justify-content-xl-center align-items-xl-start flex-xxl-row justify-content-xxl-center align-items-xxl-start"
-                >
+                className="row d-flex flex-column
+                            justify-content-start align-items-center
+                            align-content-stretch flex-sm-column
+                            justify-content-sm-start align-items-sm-center
+                            flex-md-column justify-content-md-start
+                            align-items-md-center flex-lg-row
+                            justify-content-lg-center align-items-lg-start
+                            flex-xl-row justify-content-xl-center
+                            align-items-xl-start flex-xxl-row
+                            justify-content-xxl-center align-items-xxl-start
+                            p-5 shadow-lg"
+                style={{background: "#fcf5e1"}}>
                 <div
                     id="login-column-1"
                     className="col-5 d-flex flex-column justify-content-start align-items-stretch order-last order-sm-last order-md-last order-lg-first order-xl-first order-xxl-first"
+                    
                 >
+
+
+                    
                     <button
                     id="login-w-google-btn"
-                    className="btn text-center border rounded-0"
+                    className="btn text-center border border-2 border-dark rounded-0"
                     type="button"
                     style={{
-                        color: "rgb(255,255,255)",
-                        fontFamily: '"Hachi Maru Pop", serif'
-                    }}
-                    >
+                    color: "black",
+                    fontFamily: '"Hachi Maru Pop", serif'}}>
                     Log in with google
                     </button>
                     <small
                     className="text-center"
-                    style={{ fontFamily: '"Hachi Maru Pop", serif', marginTop: 69 }}
+                    style={{ fontFamily: '"Hachi Maru Pop", serif', marginTop: 69, fontWeight: "bold" }}
                     >
                     You do not have an account yet
                     </small>
                     <button
-                    className="btn btn-primary text-center border rounded-0"
+                    className="btn btn-primary text-center border border-2 border-dark rounded-0"
                     type="button"
                     style={{ fontFamily: '"Hachi Maru Pop", serif', marginTop: 22 }}
                     onClick={handleNavigateSignup}
@@ -117,7 +131,7 @@ function LoginForm(){
                     Sign up
                     </button>
                     <button
-                    className="btn btn-primary text-center border rounded-0"
+                    className="btn btn-primary text-center border border-2 border-dark rounded-0"
                     type="button"
                     style={{ fontFamily: '"Hachi Maru Pop", serif', marginTop: 23 }}
                     >
@@ -129,7 +143,7 @@ function LoginForm(){
                     className="col-2 d-none d-sm-none d-md-none d-lg-flex d-xl-flex d-xxl-flex flex-row justify-content-center justify-content-xxl-center align-items-xxl-center"
                     style={{ height: "100%" }}
                 >
-                    <div className="vr" style={{ height: 219 }} />
+                    <div className="border border-left-2 border-dark" style={{ height: 219, width: 2 }} />
                 </div>
                 <div
                     id="login-column-3"
@@ -139,7 +153,7 @@ function LoginForm(){
                     onSubmit={handleSubmit}
                     >
                     <input
-                        className="border rounded-0 form-control has-validation"
+                        className="border rounded-0 border-2 border-dark form-control has-validation"
                         id="enter-email-input"
                         type="email"
                         onChange={(e) => setForm({ ...form, email: e.target.value })}
@@ -153,7 +167,7 @@ function LoginForm(){
                     />
                     {emailError && <div style={{marginTop: 5, color: "red"}}> <small>{emailError}</small> </div>}
                     <input
-                        className="border rounded-0 form-control"
+                        className="border rounded-0 border-2 border-dark form-control"
                         type="password"
                         onChange={(e) => setForm({ ...form, password: e.target.value })}
                         placeholder="Password"
@@ -166,7 +180,7 @@ function LoginForm(){
                     />
                     {passwordError && <div style={{marginTop: 5, color: "red"}}> <small>{passwordError}</small> </div>}
                     <button
-                    className="btn btn-primary text-center border rounded-0"
+                    className="btn btn-primary text-center border border-2 border-dark rounded-0"
                     type="submit"
                     style={{
                         marginTop: 60,
@@ -179,8 +193,8 @@ function LoginForm(){
                     {error && <div className="text-center" style={{marginTop: 10, color: "red"}}> <small>{error}</small> </div>}
                     
                     <p class="mt-4">
-                        <a class="link" onClick={handleOnShowPWReset} href="#" style={{fontFamily: '"Hachi Maru Pop", serif', fontSize:15, color: "black"}}>
-                            forgeot your password?
+                        <a class="link" onClick={handleOnShowPWReset} href="#" style={{fontFamily: '"Hachi Maru Pop", serif', fontSize:15, color: "black", fontWeight: "bold"}}>
+                            forgot your password?
                         </a>
                     </p>
                     </form>
@@ -190,7 +204,7 @@ function LoginForm(){
                         <p style={{fontFamily: '"Hachi Maru Pop", serif', fontSize:13, color: "black"}}>
                             Enter your email address to receive a reset link
                         </p>
-                        <form className="d-flex flex-row" onSubmit={handleOnResetLinkSupmit}>
+                        <form className="d-flex flex-row border border-2 border-dark" onSubmit={handleOnResetLinkSupmit}>
                                 <input
                                 className="border form-control rounded-0 has-validation"
                                 id="enter-email-input"
@@ -225,49 +239,80 @@ function LoginForm(){
                 </div>
 
 
-                <Modal
-                                    size="md"
-                                    aria-labelledby="contained-modal-title-vcenter"
-                                    centered
-                                    show={showModal}
-                                    onHide={handleModalClose} animation={false}>
+                    <Modal
+                    size="md"
+                    aria-labelledby="contained-modal-title-vcenter"
+                    centered
+                    show={showModal}
+                    onHide={handleModalClose} animation={false}>
+                    <div className="modal-dialog modal-dialog-centered border border-3 border-dark" role="html"
+                    style={{
+                        width: "100%",
+                        height: "100%",
+                        marginTop: 0,
+                        marginBottom: 0,
+                        padding: 0,
+                        margin: 0,
+                    }}>
+                    <div className="modal-content"
+                    style={{
+                    borderRadius: 0,
+                    background: "#fcf5e1"}}>
+                    <div className="d-flex flex-row justify-content-center">
+                            <div className="col-11 col d-flex flex-column justify-content-center align-items-center"
+                            style={{marginTop: 10}}>
+                                <h5 style={{fontFamily: '"Hachi Maru Pop", serif', fontWeight: "bold"}}>Email sent!</h5>
+                            </div>
+                            <div className="col d-flex flex-row justify-content-end">
+                                <button
+                                onClick={handleModalClose}
+                                style={{
+                                background: "transparent",
+                                border: "none"}}>
+                                    <svg
+                                    className="bi bi-x-lg"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="1em"
+                                    height="1em"
+                                    fill="currentColor"
+                                    viewBox="0 0 16 16"
+                                    style={{ marginRight: 8, fontSize: 30, marginTop: 10}}>
+                                        <path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        <div className="modal-body">
+                            <p style={{ fontFamily: '"Hachi Maru Pop", serif' }}>
+                            We have sent you an email with a password reset link. Check your spam if you do not find the email in your inbox.
+                            </p>
+                        </div>
+                        <div className="d-flex flex-row justify-content-end align-itmes-center">
+                        <button
+                            className="btn btn-primary border border-2 border-dark rounded-0"
+                            type="button"
+                            style={{ fontFamily: '"Hachi Maru Pop", serif', marginRight: 20, marginBottom: 10 }}
+                            onClick={handleModalClose}
+                        >
+                            close
+                        </button>
+                        </div>
+                        </div>
+                    </div>
+                    </Modal>
+                    <small
+                    style={{
+                        fontFamily: '"Hachi Maru Pop", serif',
+                        marginTop: "4vh",
+                        marginBottom: 0,
+                        height: 100
+                    }}
+                    >
+                    MeowTok©, 2024
+                    </small>
 
-                                    <div className="modal-dialog modal-dialog-centered" role="html"
-                                        style={{width: "100%", height: "100%", marginTop: 0, marginBottom: 0}}>
-                                        <div className="modal-content">
-                                        <div className="modal-header">
-                                            <h4
-                                            className="modal-title"
-                                            style={{ fontFamily: '"Hachi Maru Pop", serif' }}
-                                            >
-                                            Email sent!
-                                            </h4>
-                                            <button
-                                            className="btn-close"
-                                            type="button"
-                                            aria-label="Close"
-                                            data-bs-dismiss="modal"
-                                            onClick={handleModalClose}
-                                            />
-                                        </div>
-                                        <div className="modal-body">
-                                            <p style={{ fontFamily: '"Hachi Maru Pop", serif' }}>
-                                            We have sent you an email with a password reset link. Check your spam if you do not find the email in your inbox.
-                                            </p>
-                                        </div>
-                                        <div className="modal-footer">
-                                            <button
-                                            className="btn btn-primary border rounded-0 border-0"
-                                            type="button"
-                                            style={{ fontFamily: '"Hachi Maru Pop", serif' }}
-                                            onClick={handleModalClose}
-                                            >
-                                            close
-                                            </button>
-                                        </div>
-                                        </div>
-                                    </div>
-                                    </Modal>
+
+
             </div>
     )
 }

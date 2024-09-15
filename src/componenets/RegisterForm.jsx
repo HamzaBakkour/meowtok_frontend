@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { useUserActions } from "../hooks/user.actions";
+import '../css/stripe.css'
 
 
 function RegisterForm(){
@@ -69,17 +70,27 @@ function RegisterForm(){
 
 
     return(
-            <div id="register-form-lg" className="row">
+        <div id="stripe" className="d-flex flex-column align-items-center" style={{width: "100%"}}>
+            <div id="register-form-lg" 
+            className="row
+            d-flex flex-column
+            justify-content-sm-start align-items-sm-center
+            flex-md-column justify-content-md-start align-items-md-center
+            flex-lg-row justify-content-lg-center align-items-lg-start
+            py-5 px-0 shadow-lg"
+            style={{ background: "#fcf5e1" }}
+            >
                 <div
-                className="col-lg-5 col-xl-5 col-xxl-5 d-flex flex-column align-items-sm-center align-items-md-center flex-lg-column align-items-lg-end flex-xl-column align-items-xl-end flex-xxl-column align-items-xxl-end"
-                style={{
-                    background: "rgba(220,7,7,0)",
-                    marginTop: 0,
-                    marginLeft: 0
-                }}
+                className="
+                col-12
+                col-lg-5
+                col-5
+                d-flex flex-column
+                align-items-center jutify-content-center" 
+                // style={{background: "green"}}
                 >
                 <form
-                    className="d-flex d-sm-flex d-md-flex d-lg-flex d-xl-flex d-xxl-flex flex-column align-items-center flex-sm-column align-items-sm-center flex-md-column align-items-md-center flex-lg-column align-items-lg-end flex-xl-column flex-xxl-column"
+                    className="d-flex flex-column align-items-center justify-content-center"
                     onSubmit={handleSubmit}
                     style={{ marginRight: 0, marginLeft: 0 }}
                 >
@@ -87,18 +98,14 @@ function RegisterForm(){
                     id="username-label"
                     className="form-label"
                     style={{
-                        fontFamily: '"Hachi Maru Pop", serif',
-                        fontSize: 14,
-                        marginTop: 14,
-                        marginRight: 140,
-                        marginLeft: 0,
-                        paddingLeft: 0
-                    }}
-                    >
-                    User name
+                    fontFamily: '"Hachi Maru Pop", serif',
+                    fontSize: 14,
+                    width: "100%"}}>
+                        User name
                     </label>
+
                     <input
-                    className="border rounded-0 form-control"
+                    className="border rounded-0 border-2 border-dark form-control"
                     type="text"
                     onChange={(e) => setForm({ ...form, username: e.target.value })}
                     style={{ width: 236, marginLeft: 7 }}
@@ -120,17 +127,15 @@ function RegisterForm(){
                     className="form-label"
                     style={{
                         marginTop: 14,
-                        marginRight: 181,
-                        marginLeft: 0,
                         fontFamily: '"Hachi Maru Pop", serif',
                         fontSize: 14,
-                        paddingLeft: 0
+                        width: "100%"
                     }}
                     >
                     Email
                     </label>
                     <input
-                    className="border rounded-0 form-control"
+                    className="border rounded-0 border-2 border-dark form-control"
                     type="email"
                     onChange={(e) => setForm({ ...form, email: e.target.value })}
                     style={{ width: 236, marginRight: 0, marginLeft: 7 }}
@@ -152,17 +157,15 @@ function RegisterForm(){
                     className="form-label"
                     style={{
                         marginTop: 37,
-                        marginRight: 147,
-                        marginLeft: 0,
                         fontFamily: '"Hachi Maru Pop", serif',
                         fontSize: 14,
-                        paddingLeft: 0
+                        width: "100%"
                     }}
                     >
                     Password
                     </label>
                     <input
-                    className="border rounded-0 form-control"
+                    className="border rounded-0 border-2 border-dark form-control"
                     type="password"
                     onChange={(e) => setForm({ ...form, password: e.target.value })}
                     style={{ width: 236, marginLeft: 7 }}
@@ -187,18 +190,16 @@ function RegisterForm(){
                     <label
                     className="form-label"
                     style={{
-                        marginRight: 76,
-                        marginLeft: 0,
                         fontFamily: '"Hachi Maru Pop", serif',
                         fontSize: 14,
                         paddingTop: 12,
-                        paddingLeft: 0
+                        width: "100%"
                     }}
                     >
                     Confirm Password
                     </label>
                     <input
-                    className="border rounded-0 form-control"
+                    className="border rounded-0 border-2 border-dark form-control"
                     type="password"
                     onChange={(e) => setForm({ ...form, passwordConf: e.target.value })}
                     style={{ width: 236, marginLeft: 7 }}
@@ -208,7 +209,7 @@ function RegisterForm(){
 
 
                     <button
-                    className="btn btn-primary text-center border rounded-0"
+                    className="btn btn-primary text-center border border-2 border-dark rounded-0"
                     type="submit"
                     style={{
                         marginTop: 60,
@@ -230,23 +231,20 @@ function RegisterForm(){
                     }
                 </form>
                 </div>
+
+                <div className="p-0 my-0 d-none d-lg-flex" style={{marginLeft: "5%",background: "black" ,width: 2 , height: "100%" }} />
+
+                
                 <div
-                className="col-lg-1 col-xl-1 col-xxl-1 d-none d-sm-none d-md-none d-lg-flex d-xl-flex d-xxl-flex flex-lg-row justify-content-lg-center flex-xl-row justify-content-xl-center flex-xxl-row justify-content-xxl-center"
-                style={{
-                    background: "rgba(34,126,146,0)",
-                    marginTop: 0,
-                    paddingTop: 37,
-                    paddingBottom: 48,
-                    marginLeft: 60
-                }}
+                className="
+                col-lg-5
+                d-none
+                d-lg-flex flex-lg-column
+                justify-content-center align-items-start
+                "
+                style={{height: "100%", marginLeft: "5%",  marginTop: "-5%"}}
                 >
-                <div className="vr" style={{ marginRight: 0 }} />
-                </div>
-                <div
-                className="col-lg-5 col-xl-5 col-xxl-5 d-none d-sm-none d-md-none d-lg-flex d-xl-flex d-xxl-flex flex-lg-column justify-content-lg-center align-items-lg-start flex-xl-column justify-content-xl-center align-items-xl-start flex-xxl-column justify-content-xxl-center align-items-xxl-start"
-                style={{ background: "rgba(91,200,41,0)", marginTop: 0 }}
-                >
-                <small
+                    <small
                     style={{
                     marginLeft: 0,
                     fontFamily: '"Hachi Maru Pop", serif',
@@ -254,24 +252,32 @@ function RegisterForm(){
                     marginTop: 0,
                     marginBottom: 0,
                     width: 360
-                    }}
-                >
-                    MeowTok
-                </small>
-                <small
-                    style={{
-                    marginLeft: 0,
-                    fontFamily: '"Hachi Maru Pop", serif',
-                    fontSize: 28,
-                    marginTop: 0,
-                    marginBottom: 0,
-                    width: 360
-                    }}
-                >
-                    A place for cats lovers
-                </small>
+                    }}>
+                        MeowTok
+                    </small>
+                    <small
+                        style={{
+                        marginLeft: 0,
+                        fontFamily: '"Hachi Maru Pop", serif',
+                        fontSize: 28,
+                        marginTop: 0,
+                        marginBottom: 0,
+                        width: 360}}>
+                        A place for cats lovers
+                    </small>
                 </div>
             </div>
+
+            <small
+            style={{
+            fontFamily: '"Hachi Maru Pop", serif',
+            marginTop: "4vh",
+            marginBottom: 0,
+            height: 100}}>
+                MeowTok©, 2024
+            </small>
+
+        </div>
     )
 };
 

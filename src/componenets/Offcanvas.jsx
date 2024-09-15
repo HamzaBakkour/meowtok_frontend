@@ -10,6 +10,9 @@
     import Dropdown from 'react-bootstrap/Dropdown';
     import Image from 'react-bootstrap/Image';
 
+    import Tooltip from 'react-bootstrap/Tooltip';
+    import OverlayTrigger from 'react-bootstrap/OverlayTrigger';
+
     function useMediaQuery(query) {
     const [matches, setMatches] = useState(false);
     const dispatch = useDispatch();
@@ -88,6 +91,10 @@
         return Math.floor(Math.random() * max) + 4;
     };
 
+    const handleNavigateToUpload = () => {
+        window.location.href = "/upload/";
+    };
+
 
     return (
         <Offcanvas
@@ -140,12 +147,27 @@
                         textAlign: "center",
                         paddingTop: 10,
                         paddingBottom: 10,
-                        height: 80
+                        height: 65
                     }}
                 onClick={handleNavigateToProfile}
                 >
                     Profile
                 </Dropdown.Item>
+
+
+                <Dropdown.Item id="drop-item"
+                className="border border-top-0 border-2  border-dark d-flex flex-column  justify-content-center"
+                style={{fontWeight: "bolder",
+                        textAlign: "center",
+                        paddingTop: 10,
+                        paddingBottom: 10,
+                        height: 60
+                    }}
+                    onClick={handleNavigateToUpload}
+                >
+                Upload
+                </Dropdown.Item>
+
 
                 <Dropdown.Item id="drop-item-logout"
                 className="border border-top-0 border-2  border-dark"

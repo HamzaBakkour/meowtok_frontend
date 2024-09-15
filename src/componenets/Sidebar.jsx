@@ -50,7 +50,6 @@
         return Math.floor(Math.random() * max) + 4;
     };
 
-    //
 
     return (
         <div
@@ -243,14 +242,19 @@
                 fontFamily: '"Hachi Maru Pop", serif',
                 fontWeight: "bold",
                 fontSize: 22,
-                marginBottom: 30
+                marginBottom: 13
                 }}
             >
                 Trending tags
             </small>
-            <div className="row" style={{ marginTop: 10, height: "100%" }}>
+
+
+
+
+
+            <div className="row" style={{ height: "100%" }}>
                 <div
-                className="col d-flex flex-row justify-content-center align-items-start flex-wrap"
+                className="d-flex flex-row justify-content-center align-items-start align-content-start flex-wrap"
                 style={{ height: "100%", paddingLeft: 30, paddingRight: 30 }}
                 >
                 {tags.map((tag) => (
@@ -266,6 +270,8 @@
                         paddingLeft: 8,
                         marginRight: randomInt(15),
                         marginLeft: randomInt(15),
+                        marginBottom: randomInt(8),
+
                         cursor: "pointer",
                     }}
                     onClick={() => dispatch(setSrotbytag(tag.name))}>
@@ -276,8 +282,10 @@
                 </div>
             </div>
             </div>
+
+
         </div>
-        <div className="row" style={{ height: "100%" }}>
+        <div className="row" >
             <div
             className="col d-flex flex-column justify-content-end"
             style={{ height: "auto", paddingRight: 79, paddingLeft: 80 }}

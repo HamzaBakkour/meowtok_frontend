@@ -173,7 +173,8 @@ const handleUpload = () => {
 return (
     <div
     id="upload-video-form"
-    className="col-auto d-flex flex-column justify-content-start align-items-center"
+    className="col-auto border border-3 p-4 border-dark d-flex flex-column justify-content-start align-items-center"
+    // style={{background: "red"}}
     >
     <div className="row" style={{ width: "100%" }}>
         <div
@@ -199,7 +200,6 @@ return (
                 style={{
                     fontSize: 110,
                     borderStyle: "solid",
-                    borderRadius: 20,
                     color: "rgb(33,37,41)",
                 }}
                 size={70}
@@ -245,7 +245,7 @@ return (
         <div className="col">
         <form onSubmit={handleSubmit}>
             <input
-            className="border rounded-0 form-control"
+            className="border border-2 border-dark rounded-0 form-control"
             type="text"
             placeholder="Video title"
             style={{
@@ -259,7 +259,7 @@ return (
             />
             <input
             id="video-tags-input"
-            className="border rounded-0 form-control d-flex flex-wrap"
+            className="border border-2 border-dark rounded-0 form-control d-flex flex-wrap"
             type="text"
             style={{
                 marginTop: 17,
@@ -359,7 +359,7 @@ return (
 
 
             <button
-            className="btn btn-primary border rounded-0"
+            className="btn btn-primary border border-2 border-dark rounded-0"
             type="submit"
             style={{ width: "100%", marginTop: 40, fontFamily: '"Hachi Maru Pop", serif' }}
             >
@@ -367,7 +367,7 @@ return (
             </button>
             <small className="d-flex  flex-row justify-content-center"
             style={{fontFamily: '"Hachi Maru Pop", serif', fontSize: 12, width: "100%", marginTop: 5}}>
-                Allowed type, mp4. Max size 200 MP.
+                Allowed types, mp4. Max size 200 MP.
             </small>
         </form>
         </div>
@@ -378,47 +378,60 @@ return (
         aria-labelledby="contained-modal-title-vcenter"
         centered
         show={showModal}
-        // show={true}
         onHide={handleModalClose}
-        animation={false}
-    >
+        animation={false}>
         <div
-        className="modal-dialog modal-dialog-centered"
+        className="modal-dialog modal-dialog-centered border border-3 border-dark"
         role="html"
         style={{
             width: "100%",
             height: "100%",
             marginTop: 0,
             marginBottom: 0,
+            padding: 0,
+            margin: 0,
         }}
         >
-        <div className="modal-content">
-            <div className="modal-header">
-            <h4
-                className="modal-title"
-                style={{ fontFamily: '"Hachi Maru Pop", serif' }}
-            >
-                {modalTitle}
-            </h4>
-            <button
-                className="btn-close"
-                type="button"
-                aria-label="Close"
-                data-bs-dismiss="modal"
-                onClick={handleModalClose}
-            />
-            </div>
+        <div className="modal-content"
+        style={{
+        borderRadius: 0,
+        background: "#fcf5e1"}}>
+            
+            <div className="d-flex flex-row justify-content-center">
+                    <div className="col-11 col d-flex flex-column justify-content-center align-items-center"
+                    style={{marginTop: 10}}>
+                        <h5 style={{fontFamily: '"Hachi Maru Pop", serif', fontWeight: "bold"}}>{modalTitle}</h5>
+                    </div>
+                    <div className="col d-flex flex-row justify-content-end">
+                        <button
+                        onClick={handleModalClose}
+                        style={{
+                        background: "transparent",
+                        border: "none"}}>
+                            <svg
+                            className="bi bi-x-lg"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="1em"
+                            height="1em"
+                            fill="currentColor"
+                            viewBox="0 0 16 16"
+                            style={{ marginRight: 8, fontSize: 30, marginTop: 10}}>
+                                <path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
             <div className="modal-body">
             <p style={{ fontFamily: '"Hachi Maru Pop", serif' }}>
                 {modalMessage}
 
             </p>
             </div>
-            <div className="modal-footer">
+            <div className="d-flex flex-row justify-content-end align-itmes-center">
             <button
-                className="btn btn-primary border rounded-0 border-0"
+                className="btn btn-primary border border-2 border-dark rounded-0"
                 type="button"
-                style={{ fontFamily: '"Hachi Maru Pop", serif' }}
+                style={{ fontFamily: '"Hachi Maru Pop", serif', marginRight: 20, marginBottom: 10 }}
                 onClick={handleModalClose}
             >
                 close

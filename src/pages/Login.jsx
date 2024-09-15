@@ -5,7 +5,7 @@ import Offcanvasx from "../componenets/Offcanvas";
 function Login(){
 
     return(
-        <div className="container-fluid">
+        <div className="container-fluid p-0">
             <Navbarx/>
             <LoginForm/>
             <Offcanvasx/>

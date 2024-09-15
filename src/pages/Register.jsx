@@ -6,7 +6,7 @@ import Offcanvasx from "../componenets/Offcanvas";
 function Register(){
     return(
     
-    <div className="container-fluid d-flex flex-row justify-content-center align-items-center">
+    <div className="container-fluid d-flex flex-row justify-content-center align-items-center p-0">
         <Navbarx />
         <RegisterForm/>
         <Offcanvasx/>

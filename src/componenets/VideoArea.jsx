@@ -28,7 +28,6 @@ function VideoArea(props){
         .then((res) => {
         setItems((prevItems) => [...prevItems, ...res.data.results]);
     setIndex((prevIndex) => prevIndex + numItemsOnScroll);
-
         setIsLoading(false);
 
         })
@@ -81,15 +80,12 @@ function VideoArea(props){
 
 
 
-
-
     if (userVideoArea){
         return(
             <div className="col-9
                             d-flex flex-row flex-wrap
                             justify-content-center align-items-start"
                             style={{marginTop: 60}}>
-
                                         <row  className="row d-flex flex-row justify-content-xxl-start align-items-xxl-start">
                                             <column className= "col d-flex flex-row justify-content-center align-items-center flex-wrap justify-content-xxl-center align-items-xxl-center">
                                                 {items.map((item, index) => (
@@ -111,8 +107,8 @@ function VideoArea(props){
                                                 </div>
                                                 ))}
                                             </column>
-
                                         </row>
+
 
                                         <row
                                         className="text-center d-flex flex-column justify-content-center align-items-center"
@@ -129,6 +125,10 @@ function VideoArea(props){
                                                 className="text-center d-flex flex-column justify-content-xxl-center align-items-xxl-center"
                                                 style={{ width: "100%" }}
                                             >
+
+
+
+
                                             <div
                                             className="hr"
                                             style={{ width: "100%", height: 1, background: "#000000" }}
@@ -142,7 +142,8 @@ function VideoArea(props){
                                             >
                                             MeowTok©, 2024
                                             </small>
-                                            
+
+
                                             </column>
                                             
                                         </row>
@@ -187,6 +188,9 @@ function VideoArea(props){
                     </column>
                 </row>
 
+
+
+
                 <row
                 className="text-center d-flex flex-column justify-content-center align-items-center"
                 style={{
@@ -200,6 +204,12 @@ function VideoArea(props){
                         className="text-center d-flex flex-column justify-content-xxl-center align-items-xxl-center"
                         style={{ width: "100%" }}
                     >
+
+
+                    {(items?.length === 0) && <div style={{height: "50vh"}}/> }
+
+
+
                     <div
                     className="hr"
                     style={{ width: "100%", height: 2, background: "#000000" }}
@@ -214,6 +224,10 @@ function VideoArea(props){
                     MeowTok©, 2024
                     </small>
                     
+
+
+
+
                     </column>
                 </row>
             </div>

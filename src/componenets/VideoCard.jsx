@@ -42,8 +42,10 @@ function    VideoCard(props){
 
         const handleOnCardClick = () => {
             sortbyState === "from_user_page" ? 
-            navigate(`/videos/user/`, {state: {"items": items, "index": index, "user": user_id}}):
-            navigate(`/videos/home/`, {state: {"items": items, "index": index, "sortbyState": sortbyState, "tag": tag}})
+            navigate(`/videos/user/`,
+                {state: {"items": items, "index": index, "user": user_id}}):
+            navigate(`/videos/home/`,
+                {state: {"items": items, "index": index, "sortbyState": sortbyState, "tag": tag}})
         }
 
 
@@ -51,7 +53,6 @@ function    VideoCard(props){
             <div
             className="d-flex flex-column justify-content-start align-items-center"
             id="video-card"
-
             style={{
             height: "auto",
             width: "auto",
@@ -68,20 +69,20 @@ function    VideoCard(props){
                 marginTop: 0,
                 height: 341,
                 marginRight: 0,
-                borderColor: "#f5f5f5",
-                borderRadius: 13,
+                borderColor: "#fcf5e1",
+                borderRadius: 20,
                 paddingRight: 0}}>
 
                     {/* Card Body /////////////////////////////////////////////////////*/}
                     <div
-                    className="card-body d-flex flex-column justify-content-start align-items-center"
+                    className="card-body d-flex flex-column justify-content-start align-items-center shadow-lg"
+                    id="video"
                     style={{
                     padding: 0,
                     width: "100%",
                     height: "100%",
                     overflow: "hidden",
-                    borderRadius: 13,
-                    border: "1px solid #f5f5f5"}}>
+                    }}>
 
                         <div
                         className="row"
@@ -105,6 +106,7 @@ function    VideoCard(props){
                                 objectFit: "fill",
                                 height: "100%",
                                 width: "100%",
+                                cursor: "pointer"
                                 }}
                                 onClick={handleOnCardClick}
                                 playbackStartDelay={200}
@@ -120,7 +122,7 @@ function    VideoCard(props){
                                         marginLeft: 0,
                                         top: 0,
                                         left: 0,
-                                        background: "linear-gradient(#ffffff 2%, rgba(255,255,255,0) 100%)"}}>
+                                        background: "linear-gradient(#fcf5e1 2%, rgba(255,255,255,0) 100%)"}}>
                                         <div
                                         className="col-xxl-4"
                                         style={{ marginLeft: 6, marginTop: 6, paddingRight: 0, paddingLeft: 0 }}>
@@ -235,7 +237,7 @@ function    VideoCard(props){
                 paddingRight: 0,
                 paddingLeft: 0,
                 width: 239,
-                background: "rgb(238,238,238)",
+                // background: "#faf2dc",
                 marginTop: 6}}>
 
                 {tags && tags.map((tag) => (
