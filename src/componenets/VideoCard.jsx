@@ -7,7 +7,8 @@ import { useDispatch} from 'react-redux'
 
 
 function    VideoCard(props){
-    const { video_source,
+    const {
+        video_source,
         title,
         tags,
         user_name,
@@ -42,10 +43,13 @@ function    VideoCard(props){
 
         const handleOnCardClick = () => {
             sortbyState === "from_user_page" ? 
-            navigate(`/videos/user/`,
-                {state: {"items": items, "index": index, "user": user_id}}):
-            navigate(`/videos/home/`,
-                {state: {"items": items, "index": index, "sortbyState": sortbyState, "tag": tag}})
+            navigate(`/videos/user/`,{state: {"items": items, "index": index, "user": user_id}}):
+            navigate(`/videos/home/`,{state: {"items": items, "index": index, "sortbyState": sortbyState, "tag": tag}})
+        }
+
+
+        const handleOnTagClick = (tag) => {
+            navigate(`/videos/home/`,{state: {"items": [], "index": 0,"sortbyState": "tag", "tag": tag}})
         }
 
 
@@ -255,7 +259,9 @@ function    VideoCard(props){
                     borderStyle: "solid",
                     borderBottomWidth: 2,
                     cursor: "pointer"}}
-                    onClick={()=> dispatch(setSrotbytag(tag))}>
+                    onClick={()=> (sortbyState  === "from_user_page")?
+                                    handleOnTagClick(tag):
+                                    dispatch(setSrotbytag(tag))}>
                         {tag}
                     </small>
                 ))}

@@ -3,6 +3,7 @@ import axios from "axios";
 import VideoStreamVideo from "./VideoStreamVideo";
 import VideoStreamEnd from "./VideoStreamEnd";
 import axiosService from "../helpers/axios";
+import '../css/gradient.css'
 
 
 
@@ -42,7 +43,7 @@ function VideoStream(props){
                     setItems(response.data.results);
                     setIsLoading(false);
                     })
-                .catch((err) => console.log(err))
+                .catch((err) => {console.log(err); setDataLimitReached(true);})
         }
         else{
             axios.get(
@@ -52,7 +53,7 @@ function VideoStream(props){
                     setItems(response.data.results);
                     setIsLoading(false);
                     })
-                .catch((err) => console.log(err))
+                .catch((err) => {console.log(err); setDataLimitReached(true);})
         }
     };
     getData();
@@ -72,7 +73,7 @@ function VideoStream(props){
                 if (items.length >= response.data.count ) {setDataLimitReached(true)}
                 setItems([...items, ...response.data.results]);
                 }
-            catch (error) {console.log(error);}
+            catch (error) {console.log(error); setDataLimitReached(true);}
             setFetchingMore(false);
         }
         else{
@@ -81,7 +82,7 @@ function VideoStream(props){
                 if (items.length >= response.data.count ) {setDataLimitReached(true)}
                 setItems([...items, ...response.data.results]);
                 }
-            catch (error) {console.log(error);}
+            catch (error) {console.log(error); setDataLimitReached(true);}
             setFetchingMore(false);
         }
 
@@ -111,17 +112,21 @@ function VideoStream(props){
     console.log("index: ", index, "items.length: ", items.length)
 
     return(
+
+
+
+
                 <div
                     id="videos-stream-container"
                     className="container-fluid d-flex flex-column justify-content-center align-items-center"
                     style={{ height: "100vh",
                     overflow: "hidden",
-                    background: "black",
+                    // background: "pink",
                     overscrollBehavior: "none",
-                    touchAction: "pan-down"
+                    touchAction: "pan-down",
                 }}>
-                {(numIterate === 0  && !endReached) && <VideoStreamVideo video_srource=
-                {process.env.REACT_APP_S3_BUCKET_URL + items[index]?.video_path_on_s3}
+                {(numIterate === 0  && !endReached) && <VideoStreamVideo
+                video_srource= {process.env.REACT_APP_S3_BUCKET_URL + items[index]?.video_path_on_s3}
                 username = {items[index]?.uploaded_by['username']}
                 user_pic = {items[index]?.uploaded_by['profile_pic']}
                 video_id = {items[index]?.id}
@@ -130,8 +135,8 @@ function VideoStream(props){
                 tags = {items[index]?.tags}
                 onMouseWheel={hanldeOnWheel}
                 />}
-                {(numIterate === 1 && !endReached) && <VideoStreamVideo video_srource=
-                {process.env.REACT_APP_S3_BUCKET_URL + items[index]?.video_path_on_s3}
+                {(numIterate === 1 && !endReached) && <VideoStreamVideo 
+                video_srource={process.env.REACT_APP_S3_BUCKET_URL + items[index]?.video_path_on_s3}
                 username = {items[index]?.uploaded_by['username']}
                 user_pic = {items[index]?.uploaded_by['profile_pic']}
                 video_id = {items[index]?.id}
@@ -140,8 +145,8 @@ function VideoStream(props){
                 tags = {items[index]?.tags}
                 onMouseWheel={hanldeOnWheel}
                 />}
-                {(numIterate === 2 && !endReached)  && <VideoStreamVideo video_srource=
-                {process.env.REACT_APP_S3_BUCKET_URL + items[index]?.video_path_on_s3}
+                {(numIterate === 2 && !endReached)  && <VideoStreamVideo
+                video_srource={process.env.REACT_APP_S3_BUCKET_URL + items[index]?.video_path_on_s3}
                 username = {items[index]?.uploaded_by['username']}
                 user_pic = {items[index]?.uploaded_by['profile_pic']}
                 video_id = {items[index]?.id}
@@ -152,6 +157,8 @@ function VideoStream(props){
                 />}
                 {endReached && <VideoStreamEnd onMouseWheel={hanldeOnWheel} />}
                 </div>
+
+
     )
 };
 

@@ -7,6 +7,7 @@ function Videos(){
     const { videoStream } = useParams();
     const location = useLocation();
 
+
     if (videoStream === "explore")
         return(
             <VideoStream
@@ -32,6 +33,7 @@ function Videos(){
 
 
     else if (videoStream === "home"){
+
                 try{
                     if(location.state.sortbyState === "newest")
                         {
@@ -63,11 +65,11 @@ function Videos(){
                                 loadedItems={location.state.items}
                                 require_login = {false}
                                 />)}
-                    else if(location.state.sortbyState.sortby === "tag")
+                    else if(location.state.sortbyState === "tag")
                         {
                             return(
                                 <VideoStream
-                                fetchAPI={process.env.REACT_APP_BASE_URL + `/video/sort_by/tag/${location.state.sortbyState.tag}`}
+                                fetchAPI={process.env.REACT_APP_BASE_URL + `/video/sort_by/tag/${location.state.tag}`}
                                 numItemsInit={10}
                                 startIndex = {location.state.index}
                                 loadedItems={location.state.items}
@@ -79,7 +81,7 @@ function Videos(){
     else if (videoStream === "user"){
         return(
             <VideoStream
-            fetchAPI={process.env.REACT_APP_BASE_URL + `/user/videos/${location.state.user_id}`}
+            fetchAPI={process.env.REACT_APP_BASE_URL + `/user/videos/${location.state.user}`}
             numItemsInit={10}
             startIndex = {location.state.index}
             loadedItems={location.state.items}

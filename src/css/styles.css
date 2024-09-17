@@ -97,9 +97,7 @@
 /*///////////////////////////////////////////////////////////////////////////*/
 
 
-#video-content {
-  object-fit: cover;
-}
+
 
 #videos-views {
   left: 0;
@@ -109,9 +107,7 @@
   right: 0;
 }
 
-#videos-profilepic-username {
-  right: 0;
-}
+
 
 #videos-tags-div {
   left: 0;
@@ -141,13 +137,13 @@
   z-index: -1;
 }
 
-#comments-container {
+/* #comments-container {
   position: fixed;
   bottom: 0;
   z-index: 1;
   object-fit: contain;
 
-}
+} */
 
 .dropdown-toggle::after {
   display: none !important; 
@@ -533,6 +529,19 @@
 
 
 
+#comments-list {
+  -ms-overflow-style: none;  /* Internet Explorer 10+ */
+  scrollbar-width: none;  /* Firefox */
+}
+#comments-list::-webkit-scrollbar { 
+  display: none;  /* Safari and Chrome */
+}
+
+
+
+
+
+
 
 @media (min-width: 0px) {
   #videos-stream-container {
@@ -553,6 +562,8 @@
     padding-left: 400px;
     padding-right: 400px;
   }
+
+
 }
 
 @media (min-width: 1700px) {
@@ -562,33 +573,68 @@
   }
 }
 
+
+@media (min-width: 0px) {
+  #comment-input {
+    width: 90%;
+  }
+}
+
+
+@media (min-width: 500px) {
+  #comment-input {
+    width: 70%;
+  }
+}
+
+@media (min-width: 800px) {
+  #comment-input {
+    width: 60%;
+  }
+}
+
+
+
+@media (min-width: 1000px) {
+  #comment-input {
+    width: 40%;
+  }
+}
+
+
+@media (min-width: 1600px) {
+  #comment-input {
+    width: 28%;
+  }
+}
+
 @media (min-width: 0px) {
   #videos-profilepic-username {
     margin-top: 18vh;
     margin-right: -8px;
   }
 }
-
 @media (min-width: 992px) {
   #videos-profilepic-username {
     margin-top: 18vh;
     margin-right: 210px;
   }
 }
-
 @media (min-width: 1300px) {
   #videos-profilepic-username {
     margin-top: 18vh;
     margin-right: 400px;
   }
 }
-
 @media (min-width: 1700px) {
   #videos-profilepic-username {
     margin-top: 18vh;
-    margin-right: 615px;
+    margin-right: 550px;
   }
 }
+
+
+
 
 @media (min-width: 0px) {
   #videos-likes {
@@ -675,7 +721,7 @@
 }
 
 
-
+/* 
 @media (min-width: 0px) {
   #comments-container {
     margin-left: 0px;
@@ -702,35 +748,51 @@
     margin-left: 600px;
     margin-right: 600px;
   }
-}
+} */
+
+
 
 @media (min-width: 0px) {
+  #password-reset-container {
+    width: 100%;
+    margin-top: 100px;
+  }
+
   #password-reset-form {
-    padding-left: 50px;
-    padding-right: 50px;
+    width: 100%;
   }
 }
+@media (min-width: 800px) {
+  #password-reset-container {
+    width: 100%;
+  }
 
-@media (min-width: 992px) {
   #password-reset-form {
-    padding-left: 150px;
-    padding-right: 150px;
+    width: 70%;
   }
 }
-
 @media (min-width: 1200px) {
+  #password-reset-container {
+    width: 70%;
+    margin-top: 150px;
+
+  }
+
   #password-reset-form {
-    padding-left: 300px;
-    padding-right: 300px;
+    width: 70%;
+  }
+}
+@media (min-width: 1600px) {
+  #password-reset-container {
+    width: 50%;
+  }
+
+  #password-reset-form {
+    width: 70%;
   }
 }
 
-@media (min-width: 1400px) {
-  #password-reset-form {
-    padding-left: 400px;
-    padding-right: 400px;
-  }
-}
+
 
 
 @media (min-width: 0px) {
