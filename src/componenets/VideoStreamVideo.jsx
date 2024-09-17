@@ -5,10 +5,6 @@
     import { getUser } from "../hooks/user.actions";
     import { useSwipeable } from "react-swipeable";
     import { useNavigate } from "react-router-dom";
-    import { setSrotbytag} from '../actions';
-    import { useDispatch} from 'react-redux'
-    import { debounce } from 'lodash';
-    import { throttle } from 'lodash';
 
 
     function sleep(ms) {
@@ -25,11 +21,12 @@
         user_public_id,
         tags,
         onMouseWheel,
+        fetchingMore
     } = props;
 
     const handlers = useSwipeable({
-        onSwipedUp: (eventData) => onMouseWheel(eventData),
-        onSwipedDown: (eventData) => onMouseWheel(eventData),
+        onSwipedUp: (eventData) => (!sleepFor100ms && !fetchingMore) && onMouseWheel(eventData),
+        onSwipedDown: (eventData) => (!sleepFor100ms && !fetchingMore) &&  onMouseWheel(eventData),
     });
 
     // console.log("X1")
@@ -44,11 +41,8 @@
     const [showModal, setShowModal] = useState(false);
     const [modalMessage, setModalMessage] = useState("");
     const [modalTitle, setModalTitle] = useState("");
-    // const [keyPressed, setKeyPressed] = useState('');
-    // const [isKeyHeld, setIsKeyHeld] = useState(false);
 
 
-    const dispatch = useDispatch();
     const navigate = useNavigate();
 
 
@@ -123,8 +117,9 @@
 
 
     useEffect(() => {
+        if (fetchingMore){return}
 
-        if (sleepFor100ms){return}
+
         const handleKeyPress = (event) => {
         if (event.repeat) return; 
     
@@ -135,20 +130,17 @@
             onMouseWheel({"deltaY": -10})
         }
         };
-    
         window.addEventListener('keydown', handleKeyPress);
-    
         return () => {
         window.removeEventListener('keydown', handleKeyPress);
         };
-
-    }, [sleepFor100ms]);
-
+    }, [sleepFor100ms, fetchingMore]);
 
 
 
 
-    sleep(800).then(() => {
+
+    sleep(1000).then(() => {
         setSleepFor100ms(false);
     });
 
@@ -173,7 +165,7 @@
             controlsList="nofullscreen nodownload"
             controls={true}
             autoPlay={true}
-            onWheel={(e) => !sleepFor100ms && onMouseWheel(e)}
+            onWheel={(e) => (!sleepFor100ms && !fetchingMore) && onMouseWheel(e)}
             {...handlers}
             // poster={"url('https://images.squarespace-cdn.com/content/61c4da8eb1b30a201b9669f2/1696691175374-MJY4VWB1KS8NU3DE3JK1/Sounds-of-Nature.jpg?format=1500w&content-type=image%2Fjpeg')"}
             >

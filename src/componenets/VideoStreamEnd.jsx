@@ -1,4 +1,4 @@
-import { useState, } from "react";
+import { useState, useEffect} from "react";
 import { useNavigate } from "react-router-dom";
 
 
@@ -47,8 +47,62 @@ function VideoStreamEnd(props){
 
 
     const [sleepFor100ms, setSleepFor100ms] = useState(true);
+
+
+
+
+
+
+
+
+
+    useEffect(() => {
+        if (sleepFor100ms){return}
+        const handleKeyPress = (event) => {
+        if (event.repeat) return; 
+    
+        if (event.key === "ArrowDown"){
+            onMouseWheel({"deltaY": 10})
+        }
+        else if (event.key === "ArrowUp"){
+            onMouseWheel({"deltaY": -10})
+        }
+        };
+        window.addEventListener('keydown', handleKeyPress);
+        return () => {
+        window.removeEventListener('keydown', handleKeyPress);
+        };
+    }, [sleepFor100ms]);
+
+
+
+
+
+
+
+
     sleep(1000).then(()=> {setSleepFor100ms(false)})
     if(sleepFor100ms){return}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
     return(
