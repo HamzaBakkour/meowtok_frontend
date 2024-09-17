@@ -32,24 +32,36 @@ function    VideoCard(props){
         </Tooltip>
         );
 
-        const handleNavigateToUserProfile = () => {
-            if (!user_id){return}
-            window.location.href = `/user/${user_id}/`
-        };
+
 
         const navigate = useNavigate();
         const dispatch = useDispatch();
 
 
-        const handleOnCardClick = () => {
-            sortbyState === "from_user_page" ? 
-            navigate(`/videos/user/`,{state: {"items": items, "index": index, "user": user_id}}):
-            navigate(`/videos/home/`,{state: {"items": items, "index": index, "sortbyState": sortbyState, "tag": tag}})
+        const handleOnCardClick = (e) => {
+
+            if (e.target.classList.value){
+                if (!user_id){return}
+                window.location.href = `/user/${user_id}/`
+            }
+            else{
+                sortbyState === "from_user_page" ? 
+                navigate(`/videos/user/`,{state: {"items": items, "index": index, "user": user_id}}):
+                navigate(`/videos/home/`,{state: {"items": items, "index": index, "sortbyState": sortbyState, "tag": tag}})
+            }
         }
 
 
-        const handleOnTagClick = (tag) => {
-            navigate(`/videos/home/`,{state: {"items": [], "index": 0,"sortbyState": "tag", "tag": tag}})
+        // const handleNavigateToUserProfile = () => {
+        //     if (!user_id){return}
+        //     window.location.href = `/user/${user_id}/`
+        // };
+        // const handleOnTagClick = (tag) => {
+        //     navigate(`/videos/home/`,{state: {"items": [], "index": 0,"sortbyState": "tag", "tag": tag}})
+        // }
+
+        const navigateToTag = (tag) => {
+            window.location.href = `/tag/${tag}`
         }
 
 
@@ -68,6 +80,8 @@ function    VideoCard(props){
                 {/* Card /////////////////////////////////////////////////////*/}
                 <div
                 className="card"
+                id = "card"
+
                 style={{
                 width: 218,
                 marginTop: 0,
@@ -92,12 +106,14 @@ function    VideoCard(props){
                         className="row"
                         style={{ marginRight: 0, marginLeft: 0, width: "100%", height: "100%" }}>
                             <div
+                            id = "overlay"
                             className="col"
                             style={{
                             width: "100%",
                             height: "100%",
                             paddingRight: 0,
-                            paddingLeft: 0}}>
+                            paddingLeft: 0}}
+                            >
 
                                 {/* Video Player /////////////////////////////////////////////////////////////////////*/}
                                 <HoverVideoPlayer
@@ -112,21 +128,31 @@ function    VideoCard(props){
                                 width: "100%",
                                 cursor: "pointer"
                                 }}
-                                onClick={handleOnCardClick}
+                                onClick={(e) => handleOnCardClick(e)}
                                 playbackStartDelay={200}
                                 hoverOverlay={
                                         <div
                                         id="video-overlay"
-                                        className="row"
+                                        className="column d-flex border border-3 border-dark"
                                         style={{
-                                        position: "absolute",
+                                        position: "relative",
                                         // background: "rgba(255,255,255,0.68)",
                                         width: "100%",
+                                        // height: "30%",
                                         marginRight: 0,
                                         marginLeft: 0,
                                         top: 0,
-                                        left: 0,
-                                        background: "linear-gradient(#fcf5e1 2%, rgba(255,255,255,0) 100%)"}}>
+                                        // left: 0,
+                                        // right: 0,
+                                        // background: "linear-gradient(#fcf5e1 90%, rgba(255,255,255,0) 100%)"
+                                        background: "white",
+                                        opacity: "0.9"
+                                    }}
+                                    // onClick={handleNavigateToUserProfile}
+                                    onClick={(e) => handleOnCardClick(e)}
+
+
+                                        >
                                         <div
                                         className="col-xxl-4"
                                         style={{ marginLeft: 6, marginTop: 6, paddingRight: 0, paddingLeft: 0 }}>
@@ -136,7 +162,10 @@ function    VideoCard(props){
                                             width={60}
                                             height={60}
                                             style={{cursor: "pointer"}}
-                                            onClick={handleNavigateToUserProfile}/>
+                                            // onClick={handleNavigateToUserProfile}
+                                            // onClick={handleNavigateToUserProfile}
+
+                                            />
                                         </div>
                                         <div
                                         className="col d-flex flex-column justify-content-center align-items-end justify-content-xxl-center align-items-xxl-start"
@@ -151,7 +180,10 @@ function    VideoCard(props){
                                             fontSize: 13,
                                             marginLeft: 13,
                                             cursor: "pointer"}}
-                                            onClick={handleNavigateToUserProfile}>
+                                            // onClick={c}
+                                            // onClick={handleNavigateToUserProfile}
+
+                                            >
                                                 {user_name}
                                             </small>
                                         </div>
@@ -259,9 +291,16 @@ function    VideoCard(props){
                     borderStyle: "solid",
                     borderBottomWidth: 2,
                     cursor: "pointer"}}
-                    onClick={()=> (sortbyState  === "from_user_page")?
-                                    handleOnTagClick(tag):
-                                    dispatch(setSrotbytag(tag))}>
+
+
+                    // onClick={()=> (sortbyState  === "from_user_page")?
+                    //                 handleOnTagClick(tag):
+                    //                 dispatch(setSrotbytag(tag))}
+                    
+
+                    onClick={()=> navigateToTag(tag)}
+
+                                    >
                         {tag}
                     </small>
                 ))}

@@ -1,5 +1,5 @@
     import { useUserActions } from "../hooks/user.actions";
-    import { useState, useEffect } from "react";
+    import { useState, useEffect, useCallback } from "react";
     import CommentsPanel from "./CommentsPanel";
     import Modal from "react-bootstrap/Modal";
     import { getUser } from "../hooks/user.actions";
@@ -7,6 +7,8 @@
     import { useNavigate } from "react-router-dom";
     import { setSrotbytag} from '../actions';
     import { useDispatch} from 'react-redux'
+    import { debounce } from 'lodash';
+    import { throttle } from 'lodash';
 
 
     function sleep(ms) {
@@ -42,6 +44,9 @@
     const [showModal, setShowModal] = useState(false);
     const [modalMessage, setModalMessage] = useState("");
     const [modalTitle, setModalTitle] = useState("");
+    // const [keyPressed, setKeyPressed] = useState('');
+    // const [isKeyHeld, setIsKeyHeld] = useState(false);
+
 
     const dispatch = useDispatch();
     const navigate = useNavigate();
@@ -110,17 +115,45 @@
     };
 
 
-
-
-    const onTagClick = (tag) =>{
-        navigate(0)
-        navigate(`/videos/home/`,{state: {"items": [], "index": 0,"sortbyState": "tag", "tag": tag}})
+    const navigateToTag = (tag) => {
+        window.location.href = `/tag/${tag}`
     }
 
 
-    sleep(100).then(() => {
+
+
+    useEffect(() => {
+
+        if (sleepFor100ms){return}
+        const handleKeyPress = (event) => {
+        if (event.repeat) return; 
+    
+        if (event.key === "ArrowDown"){
+            onMouseWheel({"deltaY": 10})
+        }
+        else if (event.key === "ArrowUp"){
+            onMouseWheel({"deltaY": -10})
+        }
+        };
+    
+        window.addEventListener('keydown', handleKeyPress);
+    
+        return () => {
+        window.removeEventListener('keydown', handleKeyPress);
+        };
+
+    }, [sleepFor100ms]);
+
+
+
+
+
+    sleep(800).then(() => {
         setSleepFor100ms(false);
     });
+
+
+
 
     return (
         <div
@@ -161,7 +194,8 @@
             style={{
                 // background: "red",
                 marginTop: "-220px",
-                position: "relative"
+                position: "relative",
+                height: "100px"
             }}
             >
             {/* Num Views //////////////////////////////////////////////////////////////*/}
@@ -202,7 +236,9 @@
                 fontSize: 11,
                 cursor: "pointer",
                 marginRight: 4}}
-                onClick={()=> onTagClick(tag)}
+                // onClick={()=> onTagClick(tag)}
+                onClick={()=> navigateToTag(tag)}
+
                 >
                     {tag}
                 </small>
@@ -217,7 +253,9 @@
             style={{
                 // background: "green",
                 marginTop: "-320px",
-                // position: "fixed"
+                position: "relative",
+                height: "200px"
+
             }}
             >
             <div
@@ -342,13 +380,13 @@
             
             
             
-                <CommentsPanel
-                showComments={showComments}
-                video_id={video_id}
-                showModal={setShowModal}
-                modalMessage={setModalMessage}
-                modalTitle={setModalTitle}
-                />
+        <CommentsPanel
+        showComments={showComments}
+        video_id={video_id}
+        showModal={setShowModal}
+        modalMessage={setModalMessage}
+        modalTitle={setModalTitle}
+        /> 
 
 
         </div>
@@ -446,31 +484,52 @@
             animation={false}
         >
             <div
-            className="modal-dialog modal-dialog-centered"
+            className="modal-dialog modal-dialog-centered border border-3 border-dark"
             role="html"
             style={{
                 width: "100%",
                 height: "100%",
                 marginTop: 0,
                 marginBottom: 0,
+                padding: 0,
+                margin: 0,
             }}
             >
-            <div className="modal-content">
-                <div className="modal-header">
-                <h4
-                    className="modal-title"
-                    style={{ fontFamily: '"Hachi Maru Pop", serif' }}
-                >
-                    {modalTitle}
-                </h4>
-                <button
-                    className="btn-close"
-                    type="button"
-                    aria-label="Close"
-                    data-bs-dismiss="modal"
-                    onClick={handleModalClose}
-                />
+            <div className="modal-content"
+            style={{
+            borderRadius: 0,
+            background: "#fcf5e1"}}>
+
+
+
+
+                <div className="d-flex flex-row justify-content-center">
+                    <div className="col-11 col d-flex flex-column justify-content-center align-items-center"
+                    style={{marginTop: 10}}>
+                        <h5 style={{fontFamily: '"Hachi Maru Pop", serif', fontWeight: "bold"}}>{modalTitle}</h5>
+                    </div>
+                    <div className="col d-flex flex-row justify-content-end">
+                        <button
+                        onClick={handleModalClose}
+                        style={{
+                        background: "transparent",
+                        border: "none"}}>
+                            <svg
+                            className="bi bi-x-lg"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="1em"
+                            height="1em"
+                            fill="currentColor"
+                            viewBox="0 0 16 16"
+                            style={{ marginRight: 8, fontSize: 30, marginTop: 10}}>
+                                <path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z" />
+                            </svg>
+                        </button>
+                    </div>
                 </div>
+
+
+
                 <div className="modal-body">
                 <p style={{ fontFamily: '"Hachi Maru Pop", serif' }}>
                     {modalMessage}
@@ -480,19 +539,18 @@
                 {modalTitle !== "Email not verified!" && (
                     <>
                     <button
-                        className="btn btn-primary border rounded-0 border-0"
+                        className="btn btn-primary border border-2 border-dark rounded-0"
                         type="button"
                         style={{
                         fontFamily: '"Hachi Maru Pop", serif',
-                        marginRight: 1,
-                        marginLeft: 4,
+                        marginRight: 10
                         }}
                         onClick={handleNavigateToLoginPage}
                     >
                         login
                     </button>
                     <button
-                        className="btn btn-primary border rounded-0 border-0"
+                        className="btn btn-primary border border-2 border-dark rounded-0"
                         type="button"
                         style={{
                         fontFamily: '"Hachi Maru Pop", serif',
@@ -507,7 +565,7 @@
                     </>
                 )}
                 <button
-                    className="btn btn-primary border rounded-0 border-0"
+                    className="btn btn-primary border border-2 border-dark rounded-0"
                     type="button"
                     style={{ fontFamily: '"Hachi Maru Pop", serif' }}
                     onClick={handleModalClose}

@@ -17,7 +17,9 @@ function App() {
         <Route path="/login/" element={ <Login /> }/>
         <Route path="/register/" element={ <Register /> }/>
         <Route exact  path="/" element={ <Home /> }/>
-        <Route exact  path="/sort/" element={ <Home /> }/>
+        <Route exact  path="/:sortBy" element={ <Home /> }/>
+        <Route exact  path="/tag/:tag" element={ <Home /> }/>
+
         <Route path="/upload/" element={ <Upload />  }/>
         <Route path="/user/:userId/" element={ <UserProfile />  }/>
         <Route path="/image/" element={ <ImageUpload />  }/>

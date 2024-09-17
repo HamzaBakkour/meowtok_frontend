@@ -65,9 +65,12 @@ function VideoStream(props){
         if (loadedItems.length !== 0){if (loadedItems.length < 10){setDataLimitReached(true); return}}
         
         setFetchingMore(true);
+        console.log("X1")
         const numItemsOnScroll = 10;
+        console.log("X2")
 
         if (require_login){
+            console.log("X3")
             try {
                 const response = await axiosService.get(fetchAPI + `?limit=${numItemsOnScroll}&offset=${index}&page=1`);
                 if (items.length >= response.data.count ) {setDataLimitReached(true)}
@@ -77,28 +80,39 @@ function VideoStream(props){
             setFetchingMore(false);
         }
         else{
+            console.log("X4")
             try {
                 const response = await axios.get(fetchAPI + `?limit=${numItemsOnScroll}&offset=${index}&page=1`);
+                console.log("X5")
                 if (items.length >= response.data.count ) {setDataLimitReached(true)}
+                console.log("X6")
                 setItems([...items, ...response.data.results]);
                 }
             catch (error) {console.log(error); setDataLimitReached(true);}
+            console.log("X7")
             setFetchingMore(false);
         }
-
-
     };
 
 
     const hanldeOnWheel = (e) => {
+            console.log("hanldeOnWheel")
+            console.log("e.deltaY: ", e.deltaY)
+            console.log("fetchingMore: ",fetchingMore)
+
+
+
             if(fetchingMore){return}
+            console.log("1")
             if(e.deltaY < 0 ){
+                console.log("2")
                 if (endReached){setEndReached(false); return}
                 if (index === 0){return}
                     
                 setIndex((prevIndex) => prevIndex - 1)
                 setNumIterate((preIterate) => preIterate + 1)}
             else if(e.deltaY > 0 ){
+                console.log("3")
                 if (index >= items.length - 1){setEndReached(true); return}
                 setIndex((prevIndex) => prevIndex + 1)
                 setNumIterate((preIterate) => preIterate + 1)}

@@ -9,7 +9,11 @@
     import { getUser } from "../hooks/user.actions";
     import axios from "axios";
 
-    function Sidebar() {
+    function Sidebar(props) {
+
+
+    const { activeSort } = props
+
     const dispatch = useDispatch();
     const sortbyState = useSelector((state) => state.sortby);
 
@@ -45,6 +49,23 @@
         };
         getData();
     }, []);
+
+
+
+
+    const navigateToLikes = () =>{
+        window.location.href = `/likes/`
+    }
+
+
+    const navigateToViews = () =>{
+        window.location.href = `/views/`
+    }
+
+
+    const navigateToNewest = () =>{
+        window.location.href = `/`
+    }
 
     const randomInt = (max) => {
         return Math.floor(Math.random() * max) + 4;
@@ -121,10 +142,10 @@
                     borderWidth: 2,
                     borderStyle: "solid",
                     marginRight: 0,
-                    background:
-                    sortbyState === "newest" ? "#1c80e4" : "transparent",
+                    background: activeSort === "newest" ? "#1c80e4" : "transparent",
                 }}
-                onClick={() => dispatch(setSrotbyNewest())}
+                onClick={() => navigateToNewest()}
+
                 >
                 newest
                 </button>
@@ -137,9 +158,9 @@
                     borderWidth: 2,
                     borderStyle: "solid",
                     marginRight: 0,
-                    background: sortbyState === "likes" ? "#1c80e4" : "transparent",
+                    background: activeSort === "likes" ? "#1c80e4" : "transparent",
                 }}
-                onClick={() => dispatch(setSrotbyLikes())}
+                onClick={() => navigateToLikes()}
                 >
                 likes
                 </button>
@@ -152,9 +173,9 @@
                     borderWidth: 2,
                     borderStyle: "solid",
                     marginRight: 0,
-                    background: sortbyState === "views" ? "#1c80e4" : "transparent",
+                    background: activeSort === "views" ? "#1c80e4" : "transparent",
                 }}
-                onClick={() => dispatch(setSrotbyViews())}
+                onClick={() => navigateToViews()}
                 >
                 views
                 </button>

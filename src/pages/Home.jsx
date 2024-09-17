@@ -4,61 +4,84 @@ import Navbarx from "../componenets/Navbar";
 import VideoArea from "../componenets/VideoArea";
 import {useSelector} from 'react-redux'
 import { useState, useEffect } from 'react' 
-
+import { useParams } from "react-router-dom";
 
 function Home(){
     const sortbyState = useSelector(state => state.sortby)
-    const [numIterate, setNumIterate] = useState(0)
+    const { sortBy } = useParams();
+    const { tag } = useParams();
 
+    // console.log("window.location.pathname: ", window.location.pathname)
+    // console.log(window.location.pathname !== '/')
 
     useEffect(() => {
-        setNumIterate((prevNum) => prevNum + 1)
-        if(numIterate + 1  >= 2){setNumIterate(0)}
-        }, [sortbyState?.tag]);
+        if(sortbyState?.sortby === "tag"){
+            window.location.href = `/tag/${sortbyState?.tag}`}
+        }, [sortbyState]);
 
 
-    return(
-            <div className="container-fluid d-flex flex-row justify-content-start align-items-start"
-            style={{
-                backgroundColor: "#fcf5e1"
-            }}>
-                <Navbarx />
-                <Offcanvasx />
-                {(sortbyState === "newest")? 
-                                <VideoArea  fetchAPI={process.env.REACT_APP_BASE_URL + "/video/sort_by/newest/"} 
-                                            numItemsInit={10}
-                                            numItemsOnScroll={10}
-                                            userVideoArea={false}
-                                            sortbyState= {sortbyState}/> : <></>}
-                {(sortbyState === "likes")?
-                                <VideoArea  fetchAPI={ process.env.REACT_APP_BASE_URL + "/video/sort_by/likes/"}
-                                            numItemsInit={10}
-                                            numItemsOnScroll={10}
-                                            userVideoArea={false}
-                                            sortbyState= {sortbyState}/> : <></>}
-                {(sortbyState === "views")?
-                                <VideoArea  fetchAPI= { process.env.REACT_APP_BASE_URL + "/video/sort_by/views/"}
-                                            numItemsInit={10}
-                                            numItemsOnScroll={10}
-                                            userVideoArea={false}
-                                            sortbyState= {sortbyState}/> : <></>}
-                {(sortbyState?.sortby === "tag") && numIterate === 0 ?
-                                <VideoArea  fetchAPI={process.env.REACT_APP_BASE_URL + `/video/sort_by/tag/${sortbyState?.tag}`}
-                                            numItemsInit={10}
-                                            numItemsOnScroll={10}
-                                            userVideoArea={false}
-                                            sortbyState= {sortbyState}
-                                            tag={sortbyState?.tag}/> : <></>}
-                {(sortbyState?.sortby === "tag") && numIterate === 1 ?
-                                <VideoArea  fetchAPI={process.env.REACT_APP_BASE_URL + `/video/sort_by/tag/${sortbyState?.tag}`}
-                                            numItemsInit={10}
-                                            numItemsOnScroll={10}
-                                            userVideoArea={false}
-                                            sortbyState= {sortbyState}
-                                            tag={sortbyState?.tag}/> : <></>}
-                <Sidebar />
-            </div>
-        )
+
+
+        if(sortBy === "likes"){
+            return(
+                <div className="container-fluid d-flex flex-row justify-content-start align-items-start" style={{backgroundColor: "#fcf5e1"}}>
+                    <Navbarx />
+                    <Offcanvasx />
+                        <VideoArea 
+                        fetchAPI={process.env.REACT_APP_BASE_URL + "/video/sort_by/likes/"} 
+                        numItemsInit={10}
+                        numItemsOnScroll={10}
+                        userVideoArea={false}
+                        sortbyState= {sortbyState}/>
+                    <Sidebar activeSort={"likes"}/>
+                </div>
+            )
+        }
+        else if(sortBy === "views"){
+            return(
+                <div className="container-fluid d-flex flex-row justify-content-start align-items-start" style={{backgroundColor: "#fcf5e1"}}>
+                    <Navbarx />
+                    <Offcanvasx />
+                        <VideoArea 
+                        fetchAPI={process.env.REACT_APP_BASE_URL + "/video/sort_by/views/"} 
+                        numItemsInit={10}
+                        numItemsOnScroll={10}
+                        userVideoArea={false}
+                        sortbyState= {sortbyState}/>
+                    <Sidebar activeSort={"views"}/>
+                </div>
+            )
+        }
+        else if(window.location.pathname.startsWith('/tag/')){
+            return(
+                <div className="container-fluid d-flex flex-row justify-content-start align-items-start" style={{backgroundColor: "#fcf5e1"}}>
+                    <Navbarx />
+                    <Offcanvasx />
+                        <VideoArea 
+                        fetchAPI={process.env.REACT_APP_BASE_URL + `/video/sort_by/tag/${tag}`}
+                        numItemsInit={10}
+                        numItemsOnScroll={10}
+                        userVideoArea={false}
+                        sortbyState= {sortbyState}/>
+                    <Sidebar activeSort={"tag"}/>
+                </div>
+            )
+        }
+        else{
+            return(
+                <div className="container-fluid d-flex flex-row justify-content-start align-items-start" style={{backgroundColor: "#fcf5e1"}}>
+                    <Navbarx />
+                    <Offcanvasx />
+                        <VideoArea 
+                        fetchAPI={process.env.REACT_APP_BASE_URL + "/video/sort_by/newest/"} 
+                        numItemsInit={10}
+                        numItemsOnScroll={10}
+                        userVideoArea={false}
+                        sortbyState= {sortbyState}/>
+                    <Sidebar activeSort={"newest"}/>
+                </div>
+            )
+        }
 }
 
 export default Home;
