@@ -91,7 +91,6 @@ function VideoStream(props){
 
     const hanldeOnWheel = (e) => {
 
-
             if(fetchingMore){return}
             if(e.deltaY < 0 ){
                 if (endReached){setEndReached(false); return}

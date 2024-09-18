@@ -23,10 +23,10 @@
         onMouseWheel,
         fetchingMore
     } = props;
-
+    // (!sleepFor100ms && !fetchingMore) &&
     const handlers = useSwipeable({
-        onSwipedUp: (eventData) => (!sleepFor100ms && !fetchingMore) && onMouseWheel(eventData),
-        onSwipedDown: (eventData) => (!sleepFor100ms && !fetchingMore) &&  onMouseWheel(eventData),
+        onSwipedUp: (eventData) =>  onMouseWheel(eventData),
+        onSwipedDown: (eventData) =>  onMouseWheel(eventData),
     });
 
     // console.log("X1")
@@ -138,8 +138,6 @@
 
 
 
-
-
     sleep(1000).then(() => {
         setSleepFor100ms(false);
     });
@@ -149,13 +147,16 @@
 
     return (
         <div
-        className="container p-0 m-0 border border-4 border-black d-flex flex-column jutify-content-center alig-items-center"
-        style={{ boxShadow: "0px 0px 40px 0px #b0b0b0" }}
+        id= "video-container-2"//border border-4 rounded-5 border-black 
+        className="container p-0 m-0 d-flex flex-column jutify-content-center alig-items-center"
+        style={{ boxShadow: "0px 0px 40px 0px #b0b0b0",
+         }}
         >
         <div className="row p-0 m-0">
             {/* Video //////////////////////////////////////////////////////////////*/}
             <video
-            className="p-0 m-0"
+            id="video-2" 
+            className="p-0 m-0 " //border rounded-top-5
             style={{
                 height: "90vh",
                 width: "100%",
@@ -383,8 +384,9 @@
 
         </div>
 
-        <div
-            className="row p-0 m-0  border-top border-top-4  border-black"
+        <div // border-top border-top-4 rounded-bottom-5 border-black
+            className="row p-0 m-0 "
+            id="video-bottombar"
             style={{
             height: "10vh",
             maxHeight: "10vh",
@@ -397,9 +399,9 @@
             <div className="col p-0 d-flex flex-row justify-content-around align-items-stretch">
             {/* Comment button //////////////////////////////////////////////////////////////*/}
             <button
-                className="btn btn-primary"
+                className="btn btn-primary "
                 type="button"
-                style={{ borderStyle: "none", width: "100%" }}
+                style={{ borderStyle: "none", width: "100%", borderBottomLeftRadius: 29 }}
                 onClick={() => {
                 showComments ? setShowComments(false) : setShowComments(true);
                 }}
@@ -443,7 +445,7 @@
             <button
                 className="btn btn-primary"
                 type="button"
-                style={{ borderStyle: "none", width: "100%" }}
+                style={{ borderStyle: "none", width: "100%",  borderBottomRightRadius: 29  }}
                 onClick={handleOnLikeBtnClick}
             >
                 <svg
