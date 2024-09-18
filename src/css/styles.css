@@ -541,7 +541,6 @@
 
 
 
-
 @media (min-width: 0px) {
 #video-container-2 {
   width : 100%;
@@ -549,7 +548,7 @@
 }
 
 
-@media (min-width: 490px) {
+@media (min-width: 500px) {
 #video-container-2 {
   width : 490px;
   border-style: solid;

@@ -5,6 +5,7 @@ import VideoArea from "../componenets/VideoArea";
 import {useSelector} from 'react-redux'
 import { useState, useEffect } from 'react' 
 import { useParams } from "react-router-dom";
+import { Container, Button, Alert } from "react-bootstrap";
 
 function Home(){
     const sortbyState = useSelector(state => state.sortby)
@@ -72,6 +73,26 @@ function Home(){
                 <div className="container-fluid d-flex flex-row justify-content-start align-items-start" style={{backgroundColor: "#fcf5e1"}}>
                     <Navbarx />
                     <Offcanvasx />
+
+
+                    <Alert 
+                    variant="success"
+                    style={{position: "fixed", top: 0, left:0,zIndex: 999, marginTop: 100}}
+                    dismissible
+                    >
+                    <Alert.Heading>Please note!</Alert.Heading>
+                    <p>
+                        The website is still in Dev mode.
+                    </p>
+                    <hr />
+                    <p className="mb-0">
+                        Launch date 23-9-2024
+                    </p>
+                    </Alert>
+
+
+
+
                         <VideoArea 
                         fetchAPI={process.env.REACT_APP_BASE_URL + "/video/sort_by/newest/"} 
                         numItemsInit={10}

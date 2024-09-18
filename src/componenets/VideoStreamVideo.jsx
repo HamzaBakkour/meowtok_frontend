@@ -151,7 +151,7 @@
         className="container p-0 m-0 d-flex flex-column jutify-content-center alig-items-center"
         style={{ boxShadow: "0px 0px 40px 0px #b0b0b0",
          }}
-        //  {...handlers}
+         {...handlers}
         //  onWheel={(e) => (!sleepFor100ms && !fetchingMore) && onMouseWheel(e)}
 
         >
@@ -161,7 +161,7 @@
             id="video-2" 
             className="p-0 m-0 " //border rounded-top-5
             style={{
-                height: "90vh",
+                height: "85vh",
                 width: "100%",
                 background: "transparent",
                 objectFit: "cover",
@@ -173,7 +173,7 @@
             {...handlers}
             // poster={"url('https://images.squarespace-cdn.com/content/61c4da8eb1b30a201b9669f2/1696691175374-MJY4VWB1KS8NU3DE3JK1/Sounds-of-Nature.jpg?format=1500w&content-type=image%2Fjpeg')"}
             >
-            <source src={video_srource} type="video/webm" />
+            <source src={video_srource} type="video/mp4" />
             </video>
         </div>
 

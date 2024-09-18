@@ -101,6 +101,7 @@
                 height: "85vh",
                 overflow: "auto",
                 overflowX: "hidden",
+                marginTop: 23
             }}
             >
             {videoComments?.map((comment) => (
@@ -181,7 +182,7 @@
                 position: "fixed",
                 bottom: 0,
                 zIndex: 999,
-                marginBottom: "10vh",
+                marginBottom: "12.5vh",
                 background: "#CFE2FF",
             }}
             >
