@@ -151,6 +151,9 @@
         className="container p-0 m-0 d-flex flex-column jutify-content-center alig-items-center"
         style={{ boxShadow: "0px 0px 40px 0px #b0b0b0",
          }}
+        //  {...handlers}
+        //  onWheel={(e) => (!sleepFor100ms && !fetchingMore) && onMouseWheel(e)}
+
         >
         <div className="row p-0 m-0">
             {/* Video //////////////////////////////////////////////////////////////*/}
@@ -215,7 +218,10 @@
             </small>
 
             {/* Tags //////////////////////////////////////////////////////////////*/}
-            <div className="mt-3" style={{marginLeft: 12}}>
+            <div className="mt-3" style={{marginLeft: 12}} {...handlers}
+         onWheel={(e) => (!sleepFor100ms && !fetchingMore) && onMouseWheel(e)}
+            
+            >
                 {tags?.map((tag) => (
                 <small
                 className="text-break"
@@ -250,6 +256,9 @@
                 height: "200px"
 
             }}
+            {...handlers}
+         onWheel={(e) => (!sleepFor100ms && !fetchingMore) && onMouseWheel(e)}
+
             >
             <div
                 className="
