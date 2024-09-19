@@ -118,7 +118,7 @@ function VideoStream(props){
 
                 <div
                     id="videos-stream-container"
-                    className="container-fluid d-flex flex-column justify-content-center align-items-center"
+                    className="container-fluid p-0 m-0 d-flex flex-column justify-content-center align-items-center"
                     style={{ height: "100vh",
                     overflow: "hidden",
                     // background: "pink",

@@ -79,7 +79,7 @@ const handleSubmit = (event) => {
 };
 
 const uploadFile = async (video_record_id, uploaded_by_id) => {
-    const S3_BUCKET = "funnyshop-backend-media";
+    const S3_BUCKET = "storage.meowtok.com";
     const REGION = "eu-north-1";
 
     AWS.config.update({
@@ -99,7 +99,7 @@ const uploadFile = async (video_record_id, uploaded_by_id) => {
     const mm = String(today.getMonth() + 1).padStart(2, '0'); //January is 0!
     const yyyy = today.getFullYear();
     today = 'videos/' + yyyy + '/' + mm + '/' + dd + '/';
-
+    console.log("1")
     
     // Files Parameters
     const file_name_on_s3 = today + video_record_id + "__" + uploaded_by_id + "__" + file.name

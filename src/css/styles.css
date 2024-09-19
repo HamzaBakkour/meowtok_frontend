@@ -538,38 +538,81 @@
 
 
 
-
-
-
 @media (min-width: 0px) {
 #video-container-2 {
-  width : 100%;
+width : 100%;
+height: 100%;
+
+}
+#video-bottombar {
+border-radius: 0 0 0 0; 
 }
 }
-
-
 @media (min-width: 500px) {
 #video-container-2 {
-  width : 490px;
-  border-style: solid;
-  border-color: black;
-  border-width: 4px;
-  border-radius: 35px;
+width : 490px;
+height: auto;
+border-style: solid;
+border-color: black;
+border-width: 4px;
+border-radius: 35px;
 }
+
+
 
 #video-2 {
-  border: 2px solid;
-  border-radius: 35px 35px 0 0;
+border: 2px solid;
+border-radius: 35px 35px 0 0;
 }
-
 #video-bottombar {
-  border-style: solid;
-  border-color: black;
-  border-width: 4px 0 0 0;
-  border-radius: 0 0 35px 35px; 
+border-style: solid;
+border-color: black;
+border-width: 4px 0 0 0;
+border-radius: 0 0 35px 35px; 
+}
+#video-bar-comment{
+border-radius:  0 0 0 35px
+}
+#video-bar-like{
+border-radius:  0 0 35px 0 
 }
 }
 
+@media (min-height: 0px) {
+#views-tags-col{
+margin-top: -38vh;
+}
+#userpic-likes-col{
+margin-top: -70vh;
+}}
+@media (min-height: 460px) {
+#views-tags-col{
+margin-top: -31vh;
+}
+#userpic-likes-col{
+margin-top: -48vh;
+}}
+@media (min-height: 700px) {
+#views-tags-col{
+margin-top: -25vh;
+}
+#userpic-likes-col{
+margin-top: -34vh;
+}}
+@media (min-height: 700px) {
+#views-tags-col{
+margin-top: -25vh;
+}
+#userpic-likes-col{
+margin-top: -34vh;
+}}
+@media (min-height: 800px) {
+#views-tags-col{
+margin-top: -23vh;
+}
+#userpic-likes-col{
+margin-top: -30vh;
+}}
 
 /* @media (min-width: 0px) {
   #video-2 {

@@ -6,7 +6,6 @@ import { getUser } from "../hooks/user.actions";
 import { useSwipeable } from "react-swipeable";
 import { useNavigate } from "react-router-dom";
 
-
 function sleep(ms) {
 return new Promise((resolve) => setTimeout(resolve, ms));
 }
@@ -187,11 +186,13 @@ return (
     >
         <div
         className="col"
+        id="views-tags-col"
         style={{
             // background: "red",
-            marginTop: "-220px",
+            // marginTop: "-25vh",
             position: "relative",
-            height: "100px"
+            height: "100px",
+            transition: "ease all .5s"
         }}
         >
         {/* Num Views //////////////////////////////////////////////////////////////*/}
@@ -249,11 +250,13 @@ return (
 
         <div
         className="col p-3 d-flex flex-column"
+        id="userpic-likes-col"
         style={{
             // background: "green",
-            marginTop: "-320px",
+            // marginTop: "-320px",
             position: "relative",
-            height: "200px"
+            height: "200px",
+            transition: "ease all .5s"
 
         }}
         {...handlers}
@@ -409,8 +412,9 @@ return (
         {/* Comment button //////////////////////////////////////////////////////////////*/}
         <button
             className="btn btn-primary "
+            id="video-bar-comment"
             type="button"
-            style={{ borderStyle: "none", width: "100%", borderBottomLeftRadius: 29 }}
+            style={{ borderStyle: "none", width: "100%" }} //borderBottomLeftRadius: 29
             onClick={() => {
             showComments ? setShowComments(false) : setShowComments(true);
             }}
@@ -453,8 +457,9 @@ return (
         {/* Like button //////////////////////////////////////////////////////////////*/}
         <button
             className="btn btn-primary"
+            id="video-bar-like"
             type="button"
-            style={{ borderStyle: "none", width: "100%",  borderBottomRightRadius: 29  }}
+            style={{ borderStyle: "none", width: "100%"  }}//borderBottomRightRadius: 29
             onClick={handleOnLikeBtnClick}
         >
             <svg
