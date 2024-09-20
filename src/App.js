@@ -9,17 +9,12 @@ import ImageUpload from "./componenets/ImageUpload";
 import Users from "./pages/Users";
 import Videos from "./pages/Videos";
 import PasswordReset from "./pages/PasswordReset";
-import GoogleAuthLogin from "./pages/GoogleLogin";
-import { GoogleOAuthProvider } from '@react-oauth/google';
+
 
 function App() {
   return (
-    <GoogleOAuthProvider clientId="94751009757-varde06irhscglsph9dphp1i8vf7s1lk.apps.googleusercontent.com">
-
       <Routes>
         <Route path="/login/" element={ <Login /> }/>
-        <Route path="/glogin/" element={ <GoogleAuthLogin /> }/>
-
         <Route path="/register/" element={ <Register /> }/>
         <Route exact  path="/" element={ <Home /> }/>
         <Route exact  path="/:sortBy" element={ <Home /> }/>
@@ -31,8 +26,6 @@ function App() {
         <Route path="/videos/:videoStream" element={ <Videos />  }/>
         <Route path="/passwordreset/:token" element={ <PasswordReset />  }/>
       </Routes>
-      </GoogleOAuthProvider>
-
   );
 }
 
