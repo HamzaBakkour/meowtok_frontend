@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "/static/css/main.9313fd2c.css",
-    "main.js": "/static/js/main.7ff3fc5f.js",
+    "main.js": "/static/js/main.7aefa674.js",
     "reactPlayerYouTube.js": "/static/js/reactPlayerYouTube.55c1bb8f.chunk.js",
     "reactPlayerSoundCloud.js": "/static/js/reactPlayerSoundCloud.8ab34430.chunk.js",
     "reactPlayerVimeo.js": "/static/js/reactPlayerVimeo.a1afb77a.chunk.js",
@@ -19,7 +19,7 @@
     "static/media/axios.cjs": "/static/media/axios.cd0a976556d6411f77a7.cjs",
     "index.html": "/index.html",
     "main.9313fd2c.css.map": "/static/css/main.9313fd2c.css.map",
-    "main.7ff3fc5f.js.map": "/static/js/main.7ff3fc5f.js.map",
+    "main.7aefa674.js.map": "/static/js/main.7aefa674.js.map",
     "reactPlayerYouTube.55c1bb8f.chunk.js.map": "/static/js/reactPlayerYouTube.55c1bb8f.chunk.js.map",
     "reactPlayerSoundCloud.8ab34430.chunk.js.map": "/static/js/reactPlayerSoundCloud.8ab34430.chunk.js.map",
     "reactPlayerVimeo.a1afb77a.chunk.js.map": "/static/js/reactPlayerVimeo.a1afb77a.chunk.js.map",
@@ -37,6 +37,6 @@
   },
   "entrypoints": [
     "static/css/main.9313fd2c.css",
-    "static/js/main.7ff3fc5f.js"
+    "static/js/main.7aefa674.js"
   ]
 }
