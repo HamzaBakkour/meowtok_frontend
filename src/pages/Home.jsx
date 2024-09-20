@@ -64,7 +64,7 @@ function Home(){
                         numItemsOnScroll={10}
                         userVideoArea={false}
                         sortbyState= {sortbyState}/>
-                    <Sidebar activeSort={"tag"}/>
+                    <Sidebar activeSort={"tag"} tag ={tag}/>
                 </div>
             )
         }

@@ -101,41 +101,26 @@ function LoginForm(){
                 style={{background: "#fcf5e1"}}>
                 <div
                     id="login-column-1"
-                    className="col-5 d-flex flex-column justify-content-start align-items-stretch order-last order-sm-last order-md-last order-lg-first order-xl-first order-xxl-first"
+                    className="col-5 p-0 m-0 d-flex flex-column justify-content-start align-items-stretch order-last order-sm-last order-md-last order-lg-first order-xl-first order-xxl-first"
                     
                 >
 
 
                     
-                    <button
-                    id="login-w-google-btn"
-                    className="btn text-center border border-2 border-dark rounded-0"
-                    type="button"
-                    style={{
-                    color: "black",
-                    fontFamily: '"Hachi Maru Pop", serif'}}>
-                    Log in with google
-                    </button>
+
                     <small
                     className="text-center"
-                    style={{ fontFamily: '"Hachi Maru Pop", serif', marginTop: 69, fontWeight: "bold" }}
+                    style={{ fontFamily: '"Hachi Maru Pop", serif',marginTop: 69, fontWeight: "bold" }}
                     >
-                    You do not have an account yet
+                    You do not have an account yet?
                     </small>
                     <button
-                    className="btn btn-primary text-center border border-2 border-dark rounded-0"
+                    className="btn mx-3  btn-primary text-center border border-2 border-dark rounded-0"
                     type="button"
                     style={{ fontFamily: '"Hachi Maru Pop", serif', marginTop: 22 }}
                     onClick={handleNavigateSignup}
                     >
                     Sign up
-                    </button>
-                    <button
-                    className="btn btn-primary text-center border border-2 border-dark rounded-0"
-                    type="button"
-                    style={{ fontFamily: '"Hachi Maru Pop", serif', marginTop: 23 }}
-                    >
-                    Sign up with google
                     </button>
                 </div>
                 <div

@@ -12,7 +12,7 @@
     function Sidebar(props) {
 
 
-    const { activeSort } = props
+    const { activeSort, tag } = props
 
     const dispatch = useDispatch();
     const sortbyState = useSelector((state) => state.sortby);
@@ -103,7 +103,7 @@
             Sort by&nbsp;
             </small>
 
-            {sortbyState?.sortby === "tag" ? (
+            {activeSort === "tag" ? (
             <div
                 className="col d-flex flex-row justify-content-center align-items-start flex-wrap"
                 style={{ height: "100%" }}
@@ -125,7 +125,7 @@
                     marginTop: 7,
                 }}
                 >
-                {sortbyState?.tag}
+                {tag}
                 </small>
             </div>
             ) : (
@@ -181,6 +181,7 @@
                 </button>
             </div>
             )}
+
         </div>
         <div className="row" style={{ marginTop: 35 }}>
             <div

@@ -217,7 +217,7 @@ function RegisterForm(){
                         width: "96%"
                         }}
                     >
-                    Register
+                    Sign up
                     </button>
                     {
                         error && 
