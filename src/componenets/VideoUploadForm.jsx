@@ -5,7 +5,7 @@ import axiosService from "../helpers/axios";
 import AWS from "aws-sdk";
 import { getUser } from "../hooks/user.actions";
 import Modal from "react-bootstrap/Modal";
-
+import axios from "axios";
 
 
 function VideoUploadForm() {
@@ -39,7 +39,10 @@ const handleSubmit = (event) => {
 
 
                 const data = {
+                    // title: form.video_title,
                     title: form.video_title,
+                    file_name: form.video_title + ".mp4",
+                    file_type: file.type,
                     uploaded_by: user.id,
                     tags: form.tags
                         .split(",")
@@ -60,14 +63,20 @@ const handleSubmit = (event) => {
                     return
                 }
 
+
+
                 axiosService
                 .post("/video/create_record", data)
                 .then((res) => {
-                    uploadFile(res.data.id, user.id);
+                    // console.log("res.data: ", res.data)
+                    const { signedRequest, url } = res.data || {};
+                    // console.log("file_url1: ", url)
+
+                    uploadFile(signedRequest, url);
                 })
                 .catch((err) => {
                     console.log("Terr: ", err);
-                    console.log(err.response["data"]);
+                    // console.log(err.response["data"]);
                     if (err?.response["data"] === "Email not verified") {
                         setModalTitle("Email not verified!");
                         setModalMessage("Verify your email to be able to upload a video. We have sent you a verification email. Check your spam if you do not see it in inbox.");
@@ -78,75 +87,45 @@ const handleSubmit = (event) => {
                 });
 };
 
-const uploadFile = async (video_record_id, uploaded_by_id) => {
-    const S3_BUCKET = "storage.meowtok.com";
-    const REGION = "eu-north-1";
+const uploadFile = async (signedRequest, file_url) => {
 
-    AWS.config.update({
-    accessKeyId: process.env.REACT_APP_AWS_ACCESS_KEY_ID,
-    secretAccessKey: process.env.REACT_APP_AWS_SECRET_ACCESS_KEY,
-    });
+        const config = {
+        method: 'put',
+        url: signedRequest,
+        headers: {
+            'Content-Type': 'video/mp4',
+        },
+        data: file,
+        onUploadProgress: (event) => {
+                if (event.lengthComputable) {
+                    setProgressBar(Math.round((event.loaded / event.total) * 100));
+                }
+            }
+        }
 
-    const s3 = new AWS.S3({
-    params: { Bucket: S3_BUCKET },
-    region: REGION,
-    ContentType: 'video/jpeg'
-    });
-    
+    // Upload file to presigned url
+        axios
+        .request(config)
+        .then(response => {
+            // console.log("file_url: ", file_url)
 
-    let today = new Date();
-    const dd = String(today.getDate()).padStart(2, '0');
-    const mm = String(today.getMonth() + 1).padStart(2, '0'); //January is 0!
-    const yyyy = today.getFullYear();
-    today = 'videos/' + yyyy + '/' + mm + '/' + dd + '/';
-    console.log("1")
-    
-    // Files Parameters
-    const file_name_on_s3 = today + video_record_id + "__" + uploaded_by_id + "__" + file.name
-
-    
-    // console.log("file: ", file)
-
-    const params = {
-    Bucket: S3_BUCKET,
-    Key: file_name_on_s3,
-    Body: file,
-    };
-
-    // Uploading file to s3
-    try{
-        const upload = s3
-        .putObject(params)
-        .on("httpUploadProgress", (evt) => {
-            // File uploading progress
-            setProgressBar(parseInt((evt.loaded * 100) / evt.total));
-        })
-        .promise();
-
-        await upload.then((err, data) => {
-            if (err) console.log(err);
-            // Fille successfully uploaded
             axiosService
-                .post("/video/confirm_video", { video_path_on_s3: file_name_on_s3 })
+                .post("/video/confirm_video", { video_path_on_s3: file_url })
                 .then((res) => {
                     setModalTitle("Success");
                     setModalMessage("Video uploaded successfully");
                     setShowModal(true);
                 })
                 .catch((err) => {
-                console.log("err: ", err);
+                console.log("err on upload success: ", err);
                 });
-            });
 
-    }
-    catch(err){
-        if (err?.code === "AccessDenied"){
-            setModalTitle("File type!");
-            setModalMessage("Please make sure the video extension is mp4.");
-            setShowModal(true);
-        }
-    }
 
+
+        })
+        .catch(err => {
+            console.log("err on uploadload: ", err)
+        })
 
 };
 
@@ -226,17 +205,17 @@ return (
     {progressBar && (
         <div
         className="progress border rounded-0"
-        style={{ width: "100%", height: 32, marginTop: 26 }}
-        >
-        <div
+        style={{ width: "100%", height: 32, marginTop: 26 }}>
+            <div
             className="progress-bar bg-primary progress-bar-striped progress-bar-animated"
             aria-valuenow={progressBar}
             aria-valuemin={0}
             aria-valuemax={100}
-            style={{ width: progressBar + "%" }}
-        >
-            {progressBar}%
-        </div>
+            style={{ width: progressBar + "%" }}>
+                {/* <small class="justify-content-center d-flex ">
+                {progressBar}%
+                </small> */}
+            </div>
         </div>
     )}
 

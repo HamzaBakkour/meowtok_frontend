@@ -30,7 +30,6 @@ const [index, setIndex] = useState(numItemsInit);
 const fetchData = useCallback(async () => {
     if (isLoading) return;
     setIsLoading(true);
-    console.log("in useCallback");
     axios
     .get(fetchAPI + `?limit=${numItemsOnScroll}&offset=${index}&page=1`)
     .then((res) => {

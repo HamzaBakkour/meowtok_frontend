@@ -1,13 +1,12 @@
 import { Link } from "react-router-dom";
 import { Navbar} from "react-bootstrap";
 import Button from 'react-bootstrap/Button';
-import { getUser } from "../hooks/user.actions";
 import { toggleSearchBarOn, toggleSearchBarOff, setSearchValue, toggleOffcanvasOn} from '../actions';
 import React, { useState, useEffect } from "react";
 import {useDispatch, useSelector} from 'react-redux'
 import Image from 'react-bootstrap/Image';
 import Dropdown from 'react-bootstrap/Dropdown';
-import { useUserActions } from "../hooks/user.actions";
+import { useUserActions, getUser } from "../hooks/user.actions";
 import Tooltip from 'react-bootstrap/Tooltip';
 import OverlayTrigger from 'react-bootstrap/OverlayTrigger';
 
