@@ -22,11 +22,11 @@ const user = getUser();
 
 return(
     <>
-        <Navbarx withSearchBar={true}/>
+        <Navbarx withSearchBar={true} switchOnOff={switchOnOff}/>
         <div 
         className="container-fluid d-flex  flex-column  justify-content-start align-items-center"
         style={{
-        marginTop: 90}}>
+        marginTop: 99}}>
 
 
             <label class="switch" style={{marginBottom: 25}}>

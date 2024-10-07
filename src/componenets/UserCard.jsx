@@ -1,6 +1,7 @@
 import { useUserActions } from "../hooks/user.actions";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import Modal from "react-bootstrap/Modal";
 
 
 
@@ -19,20 +20,26 @@ function UserCard(props){
 
     const [following, setFollowing] = useState(is_following)
     const [numFollowers, setNumFollowers] = useState(num_followers)
+    const [showModal, setShowModal] = useState(false);
+    const [modalTitle, setModalTitle] = useState("");
+    const [modalMessage, setModalMessage] = useState("");
+    const handleModalClose = () => {setShowModal(false)}
 
 
     const userActions = useUserActions()
 
-      const navigate = useNavigate();
+    const navigate = useNavigate();
     const handleNavigateToProfile = () => {
         navigate(`/user/${user_id}/`);
-      };
+    };
 
 
     const handleOnFollowBtnClick = () =>{
         const postService = userActions.followAxios()
         if(!postService){
-            console.log("Must be logged in to follow")
+            setShowModal(true)
+            setModalTitle("Not logged in!")
+            setModalMessage("You need to be logged in to follow a user.")
             return
         }
         postService.post(process.env.REACT_APP_BASE_URL + `/user/follow/${user_id}/`)
@@ -47,32 +54,22 @@ function UserCard(props){
 
 
     return(
-        <div    className="card border rounded-0 border-2 border-black shadow-lg"
-                id="user-card"
-                style={{
-                            width: "315.16px",
-                            background: "transparent",
-                            marginBottom: 50 
-                        }}
-                
-                            >
+        <div className="card border rounded-0 border-2 border-black shadow-lg"
+        id="user-card"
+        style={{
+        width: "315.16px",
+        background: "transparent",
+        marginBottom: 50 }}>
             <div className="card-body" style={{ paddingBottom: 11 }}>
                 <div className="row">
                 <div className="col d-flex flex-row justify-content-center align-items-center">
-                    
+
                     <img
                     className="rounded-circle shadow-sm "
                     style={{ width: 80, height: 80, marginRight: 43, cursor: "pointer", textAlign: "center" }}
                     src={profile_pic?.substring(0 , profile_pic.lastIndexOf("?"))}
                     alt={""}
-                    onClick={handleNavigateToProfile}
-                    />
-
-
-
-
-
-
+                    onClick={handleNavigateToProfile}/>
 
                     {(following && !same_user)  &&
                         <button
@@ -81,7 +78,7 @@ function UserCard(props){
                         style={{ fontFamily: '"Hachi Maru Pop", serif',
                                     background: "#4ed472",
                                     color: "white"
-                         }}
+                        }}
                         onClick={handleOnFollowBtnClick}
                         >
                         Following
@@ -206,6 +203,92 @@ function UserCard(props){
                 </div>
                 </div>
             </div>
+
+
+            <Modal
+        size="md"
+        aria-labelledby="contained-modal-title-vcenter"
+        centered
+        show={showModal}
+        onHide={handleModalClose}
+        animation={false}>
+        <div
+        className="modal-dialog modal-dialog-centered border border-3 border-dark"
+        role="html"
+        style={{
+            width: "100%",
+            height: "100%",
+            marginTop: 0,
+            marginBottom: 0,
+            padding: 0,
+            margin: 0,
+        }}
+        >
+        <div className="modal-content"
+        style={{
+        borderRadius: 0,
+        background: "#fcf5e1"}}>
+            
+
+
+
+        <div className="d-flex flex-row justify-content-center">
+            <div className="col-11 col d-flex flex-column justify-content-center align-items-center"
+            style={{marginTop: 10}}>
+                <h5 style={{fontFamily: '"Hachi Maru Pop", serif', fontWeight: "bold"}}>{modalTitle}</h5>
+            </div>
+            <div className="col d-flex flex-row justify-content-end">
+                <button
+                onClick={handleModalClose}
+                style={{
+                background: "transparent",
+                border: "none"}}>
+                    <svg
+                    className="bi bi-x-lg"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="1em"
+                    height="1em"
+                    fill="currentColor"
+                    viewBox="0 0 16 16"
+                    style={{ marginRight: 8, fontSize: 30, marginTop: 10}}>
+                        <path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+
+
+
+            <div className="modal-body">
+            <p style={{ fontFamily: '"Hachi Maru Pop", serif' }}>
+                {modalMessage}
+
+            </p>
+            </div>
+            <div className="d-flex flex-row justify-content-end align-itmes-center">
+            <button
+                className="btn btn-primary border border-2 border-dark rounded-0"
+                type="button"
+                style={{ fontFamily: '"Hachi Maru Pop", serif', marginRight: 20, marginBottom: 10 }}
+                onClick={handleModalClose}
+            >
+                close
+            </button>
+            </div>
+        </div>
+        </div>
+    </Modal>
+
+
+
+
+
+
+
+
+
+
             </div>
 
     )

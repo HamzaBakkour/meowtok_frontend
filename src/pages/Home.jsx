@@ -75,7 +75,7 @@ function Home(){
                     <Offcanvasx />
 
 
-                    <Alert 
+                    {/* <Alert 
                     variant="success"
                     style={{position: "fixed", top: 0, left:0,zIndex: 999, marginTop: 100}}
                     dismissible
@@ -88,7 +88,7 @@ function Home(){
                     <p className="mb-0">
                         Launch date 23-9-2024
                     </p>
-                    </Alert>
+                    </Alert> */}
 
 
 

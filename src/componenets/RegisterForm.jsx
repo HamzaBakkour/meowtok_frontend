@@ -232,7 +232,8 @@ function RegisterForm(){
                 </form>
                 </div>
 
-                <div className="p-0 my-0 d-none d-lg-flex" style={{marginLeft: "5%",background: "black" ,width: 2 , height: "100%" }} />
+                <div className="p-0 my-0 d-none d-lg-flex"
+                style={{marginLeft: "5%",background: "black" ,width: 2 , height: "500px" }} />
 
                 
                 <div
@@ -242,7 +243,7 @@ function RegisterForm(){
                 d-lg-flex flex-lg-column
                 justify-content-center align-items-start
                 "
-                style={{height: "100%", marginLeft: "5%",  marginTop: "-5%"}}
+                style={{height: "500px", marginLeft: "5%",  marginTop: "-5%"}}
                 >
                     <small
                     style={{

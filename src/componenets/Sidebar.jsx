@@ -277,7 +277,7 @@
             <div className="row" style={{ height: "100%" }}>
                 <div
                 className="d-flex flex-row justify-content-center align-items-start align-content-start flex-wrap"
-                style={{ height: "100%", paddingLeft: 30, paddingRight: 30 }}
+                style={{ height: "80%", paddingLeft: 30, paddingRight: 30 }}
                 >
                 {tags.map((tag) => (
                     <small

@@ -1,11 +1,14 @@
+
 import React, { useState, useEffect } from "react";
 import ReactPlayer from "react-player";
 import { Button } from "react-bootstrap";
 import axiosService from "../helpers/axios";
-import AWS from "aws-sdk";
 import { getUser } from "../hooks/user.actions";
 import Modal from "react-bootstrap/Modal";
 import axios from "axios";
+// var CloudmersiveValidateApiClient = require('cloudmersive-validate-api-client');
+//  CloudmersiveValidateApiClient 
+
 
 
 function VideoUploadForm() {
@@ -18,12 +21,13 @@ const [form, setForm] = useState({
 const [progressBar, setProgressBar] = useState(null);
 
 const [showModal, setShowModal] = useState(false);
-const [modalMessage, setModalMessage] = useState("");
 const [modalTitle, setModalTitle] = useState("");
+const [modalMessage, setModalMessage] = useState("");
 
 const handleModalClose = () => {setShowModal(false); window.location.reload();}
 
 const handleSubmit = (event) => {
+
                 event.preventDefault();
                 const user = getUser();
                 if (!user) {
@@ -37,9 +41,7 @@ const handleSubmit = (event) => {
                 event.stopPropagation();
                 }
 
-
                 const data = {
-                    // title: form.video_title,
                     title: form.video_title,
                     file_name: form.video_title + ".mp4",
                     file_type: file.type,
@@ -63,15 +65,10 @@ const handleSubmit = (event) => {
                     return
                 }
 
-
-
                 axiosService
                 .post("/video/create_record", data)
                 .then((res) => {
-                    // console.log("res.data: ", res.data)
                     const { signedRequest, url } = res.data || {};
-                    // console.log("file_url1: ", url)
-
                     uploadFile(signedRequest, url);
                 })
                 .catch((err) => {
@@ -85,6 +82,7 @@ const handleSubmit = (event) => {
                     console.log("err in handleSubmit: ", err);
                     }
                 });
+
 };
 
 const uploadFile = async (signedRequest, file_url) => {
@@ -107,8 +105,6 @@ const uploadFile = async (signedRequest, file_url) => {
         axios
         .request(config)
         .then(response => {
-            // console.log("file_url: ", file_url)
-
             axiosService
                 .post("/video/confirm_video", { video_path_on_s3: file_url })
                 .then((res) => {
@@ -119,8 +115,6 @@ const uploadFile = async (signedRequest, file_url) => {
                 .catch((err) => {
                 console.log("err on upload success: ", err);
                 });
-
-
 
         })
         .catch(err => {
@@ -413,6 +407,10 @@ return (
 
             </p>
             </div>
+
+
+
+
             <div className="d-flex flex-row justify-content-end align-itmes-center">
             <button
                 className="btn btn-primary border border-2 border-dark rounded-0"
@@ -423,6 +421,12 @@ return (
                 close
             </button>
             </div>
+
+
+
+
+
+            
         </div>
         </div>
     </Modal>

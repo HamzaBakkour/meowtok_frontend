@@ -33,7 +33,7 @@ function useMediaQuery(query) {
 
 function Navbarx(props){
 
-    const { withSearchBar } = props;
+    const { withSearchBar, switchOnOff } = props;
 
     const dispatch = useDispatch();
     const searchBarState = useSelector(state => state.search)
@@ -110,48 +110,53 @@ function Navbarx(props){
                     </Navbar.Brand>
 
                     
-                    {((searchBarState.bar || screenWidthTrashpoint) && withSearchBar) ? 
+                    {!switchOnOff &&
                     
-                    <div className=" flex-row justify-content-center align-items-center border border-2 border-dark"
-                    // style={{marginTop: 100}}
-                    id="search-bar">
-                        {searchFieldValue && 
-                            <svg
-                            className="bi bi-x"
-                            xmlns="http://www.w3.org/2000/svg"
-                            width="1em"
-                            height="1em"
-                            fill="currentColor"
-                            viewBox="0 0 16 16"
-                            style={{ fontSize: 31, color: "rgb(255,255,255)", background: "#2c2c2c", cursor: "pointer" }}
-                            onClick={handleClearSearchBar}
-                            >
-                                <path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708" />
-                            </svg>
-                        }
-
-
-                        <input 
-                        className="border rounded-0"
-                        type="text"
-                        style={{ height: 31}}
-                        onChange={(e)=>(setSearchFieldValue(e.target.value))}
-                        value={searchFieldValue}
-                        />
-                        <button
-                        className="btn btn-primary btn-sm border rounded-0"
-                        type="button"
-                        style={{ fontFamily: '"Hachi Maru Pop", serif',background: "#fcf5e1" }}
-                        onClick={handleSearchBtnClicked}>
-                            search
-                        </button>
-                    </div>
-                    :
-                    <></>
+                    (((searchBarState.bar || screenWidthTrashpoint) && withSearchBar) ? 
+                    
+                        <div className=" flex-row justify-content-center align-items-center border border-2 border-dark"
+                        // style={{marginTop: 100}}
+                        id="search-bar">
+                            {searchFieldValue && 
+                                <svg
+                                className="bi bi-x"
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="1em"
+                                height="1em"
+                                fill="currentColor"
+                                viewBox="0 0 16 16"
+                                style={{ fontSize: 31, color: "rgb(255,255,255)", background: "#2c2c2c", cursor: "pointer" }}
+                                onClick={handleClearSearchBar}
+                                >
+                                    <path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708" />
+                                </svg>
+                            }
+    
+    
+                            <input 
+                            className="border rounded-0"
+                            type="text"
+                            style={{ height: 31}}
+                            onChange={(e)=>(setSearchFieldValue(e.target.value))}
+                            value={searchFieldValue}
+                            />
+                            <button
+                            className="btn btn-primary btn-sm border rounded-0"
+                            type="button"
+                            style={{ fontFamily: '"Hachi Maru Pop", serif',background: "#fcf5e1" }}
+                            onClick={handleSearchBtnClicked}>
+                                search
+                            </button>
+                        </div>
+                        :
+                        <></>
+                        )
+                    
                     }
 
 
-                    { withSearchBar &&
+
+                    { (withSearchBar && !switchOnOff) &&
                     <svg
                     className="bi bi-search border border-2 border-dark rounded-0"
                     id="search-icon"

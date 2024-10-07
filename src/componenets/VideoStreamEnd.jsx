@@ -1,5 +1,6 @@
 import { useState, useEffect} from "react";
 import { useNavigate } from "react-router-dom";
+import { useSwipeable } from "react-swipeable";
 
 
 
@@ -19,7 +20,6 @@ function VideoStreamEnd(props){
     } = props;
 
     const navigate = useNavigate();
-
 
     const handleNavigateToExplore = () => {
         window.location.href = "/videos/explore/"
@@ -45,16 +45,13 @@ function VideoStreamEnd(props){
         window.location.reload();
     };
 
+    const handlers = useSwipeable({
+        onSwipedUp: (eventData) =>  onMouseWheel(eventData),
+        onSwipedDown: (eventData) =>  onMouseWheel(eventData),
+    });
+    
 
     const [sleepFor100ms, setSleepFor100ms] = useState(true);
-
-
-
-
-
-
-
-
 
     useEffect(() => {
         if (sleepFor100ms){return}
@@ -74,42 +71,16 @@ function VideoStreamEnd(props){
         };
     }, [sleepFor100ms]);
 
-
-
-
-
-
-
-
     sleep(1000).then(()=> {setSleepFor100ms(false)})
     if(sleepFor100ms){return}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
     return(
         <div
         className="container text-center d-flex flex-column justify-content-center align-items-center"
         style={{ height: "100vh" }}
-        onWheel={(e) => (onMouseWheel(e))}>
+        onWheel={(e) => (onMouseWheel(e))}
+        {...handlers}
+        >
             <small
                 style={{
                 color: "rgb(255,255,255)",
@@ -162,7 +133,6 @@ function VideoStreamEnd(props){
             </button>
             }
 
-
             {liked &&
             <button
             style={{
@@ -175,7 +145,6 @@ function VideoStreamEnd(props){
                 Most liked
             </button>
             }
-
 
             {viewed &&
             <button

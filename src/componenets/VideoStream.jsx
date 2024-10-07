@@ -127,6 +127,7 @@ function VideoStream(props){
                 }}>
                 {(numIterate === 0  && !endReached) && <VideoStreamVideo
                 video_srource= {process.env.REACT_APP_S3_BUCKET_URL + items[index]?.video_path_on_s3}
+                video_srource_webm= {process.env.REACT_APP_S3_BUCKET_URL + items[index]?.video_path_on_s3_webm}
                 username = {items[index]?.uploaded_by['username']}
                 user_pic = {items[index]?.uploaded_by['profile_pic']}
                 video_id = {items[index]?.id}
@@ -138,6 +139,7 @@ function VideoStream(props){
                 />}
                 {(numIterate === 1 && !endReached) && <VideoStreamVideo 
                 video_srource={process.env.REACT_APP_S3_BUCKET_URL + items[index]?.video_path_on_s3}
+                video_srource_webm= {process.env.REACT_APP_S3_BUCKET_URL + items[index]?.video_path_on_s3_webm}
                 username = {items[index]?.uploaded_by['username']}
                 user_pic = {items[index]?.uploaded_by['profile_pic']}
                 video_id = {items[index]?.id}
@@ -149,6 +151,7 @@ function VideoStream(props){
                 />}
                 {(numIterate === 2 && !endReached)  && <VideoStreamVideo
                 video_srource={process.env.REACT_APP_S3_BUCKET_URL + items[index]?.video_path_on_s3}
+                video_srource_webm= {process.env.REACT_APP_S3_BUCKET_URL + items[index]?.video_path_on_s3_webm}
                 username = {items[index]?.uploaded_by['username']}
                 user_pic = {items[index]?.uploaded_by['profile_pic']}
                 video_id = {items[index]?.id}

@@ -13,6 +13,7 @@ return new Promise((resolve) => setTimeout(resolve, ms));
 function VideoStreamVideo(props) {
 const {
     video_srource,
+    video_srource_webm,
     username,
     user_pic,
     video_id,
@@ -40,6 +41,7 @@ const [showComments, setShowComments] = useState(false);
 const [showModal, setShowModal] = useState(false);
 const [modalMessage, setModalMessage] = useState("");
 const [modalTitle, setModalTitle] = useState("");
+const [videoLoadError, setVideoLoadError] = useState(false)
 
 
 const navigate = useNavigate();
@@ -114,7 +116,6 @@ const navigateToTag = (tag) => {
 
 
 
-
 useEffect(() => {
     if (fetchingMore){return}
 
@@ -149,6 +150,7 @@ return (
     id= "video-container-2"//border border-4 rounded-5 border-black 
     className="container p-0 m-0 d-flex flex-column jutify-content-center alig-items-center"
     style={{ boxShadow: "0px 0px 40px 0px #b0b0b0",
+            width: "fit-content",
         }}
         {...handlers}
     //  onWheel={(e) => (!sleepFor100ms && !fetchingMore) && onMouseWheel(e)}
@@ -159,11 +161,12 @@ return (
         <video
         id="video-2" 
         className="p-0 m-0 " //border rounded-top-5
+        onError={(err) => {console.log(video_id, " Error: ", err, " swithcing to webm"); setVideoLoadError(true)}}
         style={{
             height: "85vh",
             width: "100%",
             background: "transparent",
-            objectFit: "cover",
+            // objectFit: "cover",
         }}
         controlsList="nofullscreen nodownload"
         controls={true}
@@ -172,7 +175,8 @@ return (
         {...handlers}
         // poster={"url('https://images.squarespace-cdn.com/content/61c4da8eb1b30a201b9669f2/1696691175374-MJY4VWB1KS8NU3DE3JK1/Sounds-of-Nature.jpg?format=1500w&content-type=image%2Fjpeg')"}
         >
-        <source src={video_srource} type="video/mp4" />
+        {!videoLoadError && <source src={video_srource_webm}/>}
+        {videoLoadError && <source src={video_srource}/>}
         </video>
     </div>
 
@@ -559,11 +563,11 @@ return (
                 </button>
                 <button
                     className="btn btn-primary border border-2 border-dark rounded-0"
+                    id = "videostream-video-register-btn"
                     type="button"
                     style={{
                     fontFamily: '"Hachi Maru Pop", serif',
                     marginLeft: 0,
-                    marginRight: 27,
                     borderLeftStyle: "none",
                     }}
                     onClick={handleNavigateToRegisterPage}

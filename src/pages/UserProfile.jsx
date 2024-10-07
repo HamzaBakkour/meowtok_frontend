@@ -112,7 +112,7 @@
         .catch((err) => {
         if (err.response["data"] === "Email not verified") {
             setErrorModalTitle("Email not verified!");
-            setErrorModalMessage("upload a profile picture");
+            setErrorModalMessage("Verify your email to be able to upload a profile picture. We have sent you a verification email. Check your spam if you do not see it in inbox.");
             setErrorModal(true);
             setDisableFileInput(false);
         } else {
@@ -136,7 +136,7 @@
         .catch((err) => {
         if (err.response["data"] === "Email not verified") {
             setErrorModalTitle("Email not verified!");
-            setErrorModalMessage("upload a backgournd picture");
+            setErrorModalMessage("Verify your email to be able to upload a backgournd picture. We have sent you a verification email. Check your spam if you do not see it in inbox.");
             setErrorModal(true);
             setDisableFileInput(false);
         } else {
@@ -162,7 +162,12 @@
         old_password: form.oldPassword,
         new_password: form.newPassword,
         })
-        .then((res) => console.log(res))
+        .then((res) => {
+            setPasswordModalShow(false)
+            setErrorModalTitle("Password change sccess!");
+            setErrorModalMessage("Your password has been changed successfully.");
+            setErrorModal(true);
+        })
         .catch((err) => {
         setNewPasswordError(err.response.data.new_password);
         setOldPasswordError(err.response.data.old_password);
@@ -725,49 +730,60 @@
             onHide={handleErrorModalClose}
             animation={false}
         >
-            <div
-            className="modal-dialog modal-dialog-centered"
-            role="html"
+        <div
+        className="modal-dialog modal-dialog-centered border border-3 border-dark"
+        role="html"
+        style={{
+        width: "100%",
+        height: "100%",
+        marginTop: 0,
+        marginBottom: 0,
+        padding: 0,
+        margin: 0,
+        }}>
+            <div className="modal-content"
             style={{
-                width: "100%",
-                height: "100%",
-                marginTop: 0,
-                marginBottom: 0,
-            }}
-            >
-            <div className="modal-content">
-                <div className="modal-header">
-                <h4
-                    className="modal-title"
-                    style={{ fontFamily: '"Hachi Maru Pop", serif' }}
-                >
-                    {errorModalTitle}
-                </h4>
-                <button
-                    className="btn-close"
-                    type="button"
-                    aria-label="Close"
-                    data-bs-dismiss="modal"
-                    onClick={handleErrorModalClose}
-                />
+            borderRadius: 0,
+            background: "#fcf5e1"}}>
+            <div className="d-flex flex-row justify-content-center">
+                <div className="col-11 col d-flex flex-column justify-content-center align-items-center"
+                style={{marginTop: 10}}>
+                    <h5 style={{fontFamily: '"Hachi Maru Pop", serif', fontWeight: "bold"}}>{errorModalTitle}</h5>
                 </div>
+                <div className="col d-flex flex-row justify-content-end">
+                    <button
+                    onClick={handleErrorModalClose}
+                    style={{
+                    background: "transparent",
+                    border: "none"}}>
+                        <svg
+                        className="bi bi-x-lg"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="1em"
+                        height="1em"
+                        fill="currentColor"
+                        viewBox="0 0 16 16"
+                        style={{ marginRight: 8, fontSize: 30, marginTop: 10}}>
+                            <path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
                 <div className="modal-body">
                 <p style={{ fontFamily: '"Hachi Maru Pop", serif' }}>
-                    verify your email to be able to {errorModalMessage}. we have
-                    sent you a verification email. check your spam if you do not
-                    see it in inbox.
+                    {errorModalMessage}
                 </p>
                 </div>
-                <div className="modal-footer">
-                <button
-                    className="btn btn-primary border rounded-0 border-0"
-                    type="button"
-                    style={{ fontFamily: '"Hachi Maru Pop", serif' }}
-                    onClick={handleErrorModalClose}
-                >
-                    close
-                </button>
-                </div>
+                <div className="d-flex flex-row justify-content-end align-itmes-center">
+                    <button
+                        className="btn btn-primary border border-2 border-dark rounded-0"
+                        type="button"
+                        style={{ fontFamily: '"Hachi Maru Pop", serif', marginRight: 20, marginBottom: 10 }}
+                        onClick={handleErrorModalClose}
+                    >
+                        close
+                    </button>
+                    </div>
             </div>
             </div>
         </Modal>

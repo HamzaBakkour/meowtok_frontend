@@ -4,11 +4,13 @@ import HoverVideoPlayer from 'react-hover-video-player';
 import { useNavigate } from "react-router-dom";
 import { setSrotbytag} from '../actions';
 import { useDispatch} from 'react-redux'
+import { useState } from 'react';
 
 
 function    VideoCard(props){
     const {
         video_source,
+        video_source_webm,
         title,
         tags,
         user_name,
@@ -22,10 +24,11 @@ function    VideoCard(props){
         tag
     } = props;
 
-
+    const [videoURL, setVideoURL] = useState(video_source_webm)
+    
 
     const hoverTip = title + " | " + tags?.map((tag) => (' #' + tag)).join('')
-
+    
     const renderTooltip = (props) => (
         <Tooltip id="button-tooltip" {...props}>
             {hoverTip}
@@ -35,7 +38,7 @@ function    VideoCard(props){
 
 
         const navigate = useNavigate();
-        const dispatch = useDispatch();
+
 
 
         const handleOnCardClick = (e) => {
@@ -52,17 +55,15 @@ function    VideoCard(props){
         }
 
 
-        // const handleNavigateToUserProfile = () => {
-        //     if (!user_id){return}
-        //     window.location.href = `/user/${user_id}/`
-        // };
-        // const handleOnTagClick = (tag) => {
-        //     navigate(`/videos/home/`,{state: {"items": [], "index": 0,"sortbyState": "tag", "tag": tag}})
-        // }
 
         const navigateToTag = (tag) => {
             window.location.href = `/tag/${tag}`
         }
+
+
+    const hadleVideoLoadError = () => {
+        setVideoURL(video_source)
+    }
 
 
     return(
@@ -117,9 +118,10 @@ function    VideoCard(props){
 
                                 {/* Video Player /////////////////////////////////////////////////////////////////////*/}
                                 <HoverVideoPlayer
-                                videoSrc = {video_source}
+                                videoSrc = {videoURL}
                                 restartOnPaused={true}
                                 muted={true}
+                                onError={(err) => {console.log(title, " Error: ", err, "switching to webm");hadleVideoLoadError()}}
                                 sizingMode = "container"
                                 style={{
                                 background: "white",
@@ -275,6 +277,7 @@ function    VideoCard(props){
                 width: 239,
                 // background: "#faf2dc",
                 marginTop: 6}}>
+
 
                 {tags && tags.map((tag) => (
                     <small
