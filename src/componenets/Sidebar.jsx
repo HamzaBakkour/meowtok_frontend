@@ -6,11 +6,12 @@
     setSrotbytag,
     } from "../actions";
     import React, { useState, useEffect } from "react";
+    import Button from 'react-bootstrap/Button';
+    import Nav from 'react-bootstrap/Nav';
     import { getUser } from "../hooks/user.actions";
     import axios from "axios";
 
     function Sidebar(props) {
-
 
     const { activeSort, tag } = props
 
@@ -21,6 +22,7 @@
     const [isLoading, setIsLoading] = useState(false);
 
     const handleNavigateToUsers = () => {
+        // openInNewTab("http://localhost:3000/users/")
         window.location = `/users/`;
     };
 
@@ -50,18 +52,13 @@
         getData();
     }, []);
 
-
-
-
     const navigateToLikes = () =>{
         window.location.href = `/likes/`
     }
 
-
     const navigateToViews = () =>{
         window.location.href = `/views/`
     }
-
 
     const navigateToNewest = () =>{
         window.location.href = `/`
@@ -70,7 +67,6 @@
     const randomInt = (max) => {
         return Math.floor(Math.random() * max) + 4;
     };
-
 
     return (
         <div
@@ -188,10 +184,9 @@
             className="col d-flex flex-column align-items-strerch "
             id="explore-users-column"
             >
-            <button
+            <Nav.Link
                 id="sidebar-btn"
-                className="btn btn-primary btn-lg  rounded-0"
-                type="button"
+                className="border-2 border rounded-0 border-dark text-center pt-1 pb-1"
                 style={{
                 fontFamily: '"Hachi Maru Pop", serif',
                 color: "rgb(0,0,0)",
@@ -200,16 +195,15 @@
                 borderColor: "black",
                 fontSize: 18,
                 }}
-                onClick={handleNavigateToExplore}
+                href="/videos/explore/"
             >
                 Explore
-            </button>
+            </Nav.Link>
 
             {user?.id && (
-                <button
+                <Nav.Link
                 id="sidebar-btn"
-                className="btn btn-primary btn-lg  rounded-0"
-                type="button"
+                className="border-2 border rounded-0 border-dark text-center pt-1 pb-1"
                 style={{
                     marginTop: 10,
                     fontFamily: '"Hachi Maru Pop", serif',
@@ -219,16 +213,16 @@
                     borderColor: "black",
                     fontSize: 18,
                 }}
-                onClick={handleNavigateToFollowing}
+                href="/videos/following/"
                 >
                 Following
-                </button>
+                </Nav.Link>
             )}
 
-            <button
+            <Nav.Link
+                as={Button}
                 id="sidebar-btn"
-                className="btn btn-primary btn-lg  rounded-0"
-                type="button"
+                className="border-2 border rounded-0 border-dark text-center pt-1 pb-1"
                 style={{
                 marginTop: 10,
                 fontFamily: '"Hachi Maru Pop", serif',
@@ -238,10 +232,10 @@
                 borderColor: "black",
                 fontSize: 18,
                 }}
-                onClick={handleNavigateToUsers}
+                href="/users/"
             >
                 Users
-            </button>
+            </Nav.Link>
             </div>
         </div>
 
@@ -270,10 +264,6 @@
                 Trending tags
             </small>
 
-
-
-
-
             <div className="row" style={{ height: "100%" }}>
                 <div
                 className="d-flex flex-row justify-content-center align-items-start align-content-start flex-wrap"
@@ -293,7 +283,6 @@
                         marginRight: randomInt(15),
                         marginLeft: randomInt(15),
                         marginBottom: randomInt(8),
-
                         cursor: "pointer",
                     }}
                     onClick={() => dispatch(setSrotbytag(tag.name))}>
@@ -312,21 +301,20 @@
             className="col d-flex flex-column justify-content-end"
             style={{ height: "auto", paddingRight: 79, paddingLeft: 80 }}
             >
-            <button
+            <Nav.Link
                 id="sidebar-btn"
-                className="btn btn-primary btn-sm  rounded-0"
-                type="button"
+                className="text-center pt-1 pb-1"
                 style={{
-                // marginBottom: 130,
                 fontFamily: '"Hachi Maru Pop", serif',
                 color: "rgb(0,0,0)",
                 fontWeight: "bold",
                 borderWidth: 2,
                 borderColor: "black",
                 }}
+                href="/termsOfUse/"
             >
                 Terms of use
-            </button>
+            </Nav.Link>
             </div>
         </div>
         </div>

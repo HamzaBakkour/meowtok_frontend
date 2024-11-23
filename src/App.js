@@ -9,7 +9,7 @@ import ImageUpload from "./componenets/ImageUpload";
 import Users from "./pages/Users";
 import Videos from "./pages/Videos";
 import PasswordReset from "./pages/PasswordReset";
-
+import TermsOfUse from "./componenets/TermsOfUse";
 
 function App() {
   return (
@@ -25,6 +25,7 @@ function App() {
         <Route path="/users/" element={ <Users />  }/>
         <Route path="/videos/:videoStream" element={ <Videos />  }/>
         <Route path="/passwordreset/:token" element={ <PasswordReset />  }/>
+        <Route path="/termsOfUse" element={ <TermsOfUse />  }/>
       </Routes>
   );
 }

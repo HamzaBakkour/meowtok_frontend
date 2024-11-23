@@ -101,6 +101,8 @@ const uploadFile = async (signedRequest, file_url) => {
             }
         }
 
+        // console.log("qqqqqq file: ", file)
+
     // Upload file to presigned url
         axios
         .request(config)

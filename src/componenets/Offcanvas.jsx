@@ -6,7 +6,8 @@
     import axios from "axios";
     import { setSrotbytag } from "../actions";
     import { useUserActions } from "../hooks/user.actions";
-
+    import { Link } from "react-router-dom";
+    import Nav from 'react-bootstrap/Nav';
     import Dropdown from 'react-bootstrap/Dropdown';
     import Image from 'react-bootstrap/Image';
 
@@ -329,13 +330,13 @@
                 className="col d-flex flex-column justify-content-end"
                 style={{ marginRight: 0 }}
             >
-                <button
+                <Nav.Link
                 className="btn btn-primary text-center"
-                type="button"
-                // style={{  }}
+                style={{marginBottom: 10, padding: 5}}
+                href="/termsOfUse/"
                 >
                 Terms of use
-                </button>
+                </Nav.Link>
             </div>
             </div>
         </div>

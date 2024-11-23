@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { Navbar} from "react-bootstrap";
+import Nav from 'react-bootstrap/Nav';
 import Button from 'react-bootstrap/Button';
 import { toggleSearchBarOn, toggleSearchBarOff, setSearchValue, toggleOffcanvasOn} from '../actions';
 import React, { useState, useEffect } from "react";
@@ -9,8 +10,6 @@ import Dropdown from 'react-bootstrap/Dropdown';
 import { useUserActions, getUser } from "../hooks/user.actions";
 import Tooltip from 'react-bootstrap/Tooltip';
 import OverlayTrigger from 'react-bootstrap/OverlayTrigger';
-
-
 
 function useMediaQuery(query) {
     const [matches, setMatches] = useState(false);
@@ -27,23 +26,14 @@ function useMediaQuery(query) {
     return matches;
 }
 
-
-
-
-
 function Navbarx(props){
 
     const { withSearchBar, switchOnOff } = props;
-
     const dispatch = useDispatch();
     const searchBarState = useSelector(state => state.search)
-
     const [searchFieldValue, setSearchFieldValue] = useState("")
-
-
     const user = getUser();
     const userActions = useUserActions();
-
 
     const handleOnSearchIconClick = () => {
         if (searchBarState.bar){
@@ -54,7 +44,6 @@ function Navbarx(props){
         }
     };
 
-
     const handleNavigateToProfile = () => {
         window.location.href = `/user/${user.id}/`
     };
@@ -62,7 +51,6 @@ function Navbarx(props){
     const handleNavigateHome = () => {
         window.location.href = `/`
     };
-
 
     const handleSearchBtnClicked = (event) =>{
         event.preventDefault();
@@ -74,15 +62,11 @@ function Navbarx(props){
         setSearchFieldValue("")
     }
 
-    const handleNavigateToLogin = () => {
-        window.location.href = "/login/";
-    };
 
     const handleLogout = () => {
         userActions.logout()
         window.location.href = "/";
     };
-
 
     const handleNavigateToUpload = () => {
         window.location.href = "/upload/";
@@ -100,13 +84,17 @@ function Navbarx(props){
                     <Navbar.Brand
                     className="navbar-brand"
                     id="navbar-brand"
-                    onClick={handleNavigateHome}
+                    // onClick={handleNavigateHome}
                     style={{
                     fontFamily: '"Hachi Maru Pop", serif',
                     cursor: "pointer",
                     fontWeight: "bold",
                     fontSize: 25}}>
-                        MeowTok
+                        <Nav.Link
+                        href= "/"
+                        >
+                            MeowTok
+                        </Nav.Link>
                     </Navbar.Brand>
 
                     
@@ -252,12 +240,13 @@ function Navbarx(props){
                                 </Dropdown.Menu>
                             </Dropdown>
                             :
-                            <Button
-                            className="btn btn-primary btn-lg border-0 rounded-0 d-none d-sm-none d-md-none d-lg-inline d-xl-inline d-xxl-inline"
+                            <Nav.Link
+                            className="btn btn-primary btn-lg pt-1 pb-1 fs-5 border-0 rounded-0 d-none d-sm-none d-md-none d-lg-inline d-xl-inline d-xxl-inline"
                             id="login-btn"
                             type="button"
-                            as={Link}
-                            onClick={handleNavigateToLogin}
+                            // as={Link}
+                            // onClick={handleNavigateToLogin}
+                            href="/login/"
                             style={{
                             marginLeft: 0,
                             marginRight: "10%",
@@ -265,8 +254,10 @@ function Navbarx(props){
                             paddingLeft: 0,
                             fontFamily: '"Hachi Maru Pop", serif',
                             borderStyle: "none"}}>
-                                Login
-                            </Button>  
+
+                                    Login
+
+                            </Nav.Link>  
                         }
 
 
@@ -279,7 +270,5 @@ function Navbarx(props){
             </nav>
         )
     }
-
-
 
 export default Navbarx;

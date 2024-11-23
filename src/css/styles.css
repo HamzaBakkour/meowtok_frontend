@@ -12,7 +12,6 @@
   background: #1c80e4;
 }
 
-
 .btn {
   background: transparent;
   color: black;
@@ -59,17 +58,6 @@
   filter: brightness(95%);
 }
 
-
-
-/* #background-image:hover {
-  filter: brightness(95%);
-  #profile-image-edit-text{
-    visibility: visible !important;
-    transition-property: visibility;
-    transition-delay: 1s;
-  }
-} */
-
 /* File Input //////////////////////////////////////////////////////////////*/
 .inputWrapper {
   height: 120px;
@@ -96,9 +84,6 @@
 }
 /*///////////////////////////////////////////////////////////////////////////*/
 
-
-
-
 #videos-views {
   left: 0;
 }
@@ -107,12 +92,9 @@
   right: 0;
 }
 
-
-
 #videos-tags-div {
   left: 0;
 }
-
 
 #video{
   border: solid;
@@ -126,7 +108,6 @@
   transition-duration: 0.2s;
 }
 
-
 #background-video {
   right: 0;
   bottom: 0;
@@ -135,14 +116,6 @@
   object-fit: initial;
   z-index: -1;
 }
-
-/* #comments-container {
-  position: fixed;
-  bottom: 0;
-  z-index: 1;
-  object-fit: contain;
-
-} */
 
 .dropdown-toggle::after {
   display: none !important; 
@@ -159,8 +132,6 @@
   }
 }
 
-
-
 @media (max-width: 1400px) {
   #register-form-lg {
     margin-top: 111px;
@@ -173,13 +144,11 @@
   }
 }
 
-
 @media (min-width: 0px) {
   #register-form-lg {
     width: 100%;
   }
 }
-
 
 @media (min-width: 700px) {
   #register-form-lg {
@@ -187,22 +156,17 @@
   }
 }
 
-
 @media (min-width: 1400px) {
   #register-form-lg {
     width: 70%;
   }
 }
 
-
 @media (min-width: 1700px) {
   #register-form-lg {
     width: 50%;
   }
 }
-
-
-
 
 @media (min-width: 992px) {
   #login-form-row {
@@ -221,33 +185,6 @@
     width: 60%;
   }
 }
-
-
-
-
-
-
-/* @media (min-width: 992px) {
-  #register-form-lg {
-    width: 90%;
-  }
-}
-
-@media (min-width: 1200px) {
-  #register-form-lg {
-    width: 70%;
-  }
-}
-
-@media (min-width: 1401px) {
-  #register-form-lg {
-    width: 50%;
-  }
-} */
-
-
-
-
 
 @media (max-width: 991px) {
   #login-column-1 {
@@ -278,7 +215,6 @@
     margin-top: 195px;
   }
 }
-
 
 @media (min-width: 768px) {
   #upload-video-form {
@@ -431,36 +367,11 @@
   }
 }
 
-/* @media (max-width: 575px) {
-  #followers-badge-sm {
-    display: flex;
-  }
-}
-
-@media (min-width: 576px) {
-  #followers-badge-sm {
-    display: none;
-  }
-} */
-
-/* @media (max-width: 575px) {
-  #follow-btn-sm {
-    display: inline;
-  }
-}
-
-@media (min-width: 576px) {
-  #follow-btn-sm {
-    display: none;
-  }
-} */
-
 @media (min-width: 0px) {
   #user-card {
     margin-right: 0px;
   }
 }
-
 
 @media (min-width: 650px) {
   #user-card {
@@ -480,7 +391,6 @@
   }
 }
 
-
 @media (min-width: 0px) {
   #search-icon {
     display: flex;
@@ -492,8 +402,6 @@
     display: none;
   }
 }
-
-
 
 @media (min-width: 0px) {
   #search-bar-row-sm {
@@ -535,11 +443,6 @@
   }
 }
 
-
-
-
-
-
 #comments-list {
   -ms-overflow-style: none;  /* Internet Explorer 10+ */
   scrollbar-width: none;  /* Firefox */
@@ -548,18 +451,6 @@
   display: none;  /* Safari and Chrome */
 }
 
-
-
-/* @media (min-width: 0px) {
-#video-container-2 {
-width : 100%;
-height: 100%;
-
-}
-#video-bottombar {
-border-radius: 0 0 0 0; 
-}
-} */
 @media (min-width: 500px) {
 #video-container-2 {
 /* width : 490px; */
@@ -597,6 +488,7 @@ margin-top: -38vh;
 #userpic-likes-col{
 margin-top: -70vh;
 }}
+
 @media (min-height: 460px) {
 #views-tags-col{
 margin-top: -31vh;
@@ -604,6 +496,7 @@ margin-top: -31vh;
 #userpic-likes-col{
 margin-top: -40vh;
 }}
+
 @media (min-height: 700px) {
 #views-tags-col{
 margin-top: -25vh;
@@ -620,14 +513,11 @@ margin-top: -23vh;
 margin-top: -30vh;
 }}
 
-
-
 @media (min-width: 0px) {
   #comment-input {
     width: 90%;
   }
 }
-
 
 @media (min-width: 500px) {
   #comment-input {
@@ -635,13 +525,11 @@ margin-top: -30vh;
   }
 }
 
-
 @media (min-width: 700px) {
   #comment-input {
     width: 60%;
   }
 }
-
 
 @media (min-width: 800px) {
   #comment-input {
@@ -649,14 +537,11 @@ margin-top: -30vh;
   }
 } 
 
-
-
 @media (min-width: 1000px) {
   #comment-input {
     width: 30%;
   }
 }
-
 
 @media (min-width: 1600px) {
   #comment-input {
@@ -670,27 +555,27 @@ margin-top: -30vh;
     margin-right: -8px;
   }
 }
+
 @media (min-width: 992px) {
   #videos-profilepic-username {
     margin-top: 18vh;
     margin-right: 210px;
   }
 }
+
 @media (min-width: 1300px) {
   #videos-profilepic-username {
     margin-top: 18vh;
     margin-right: 400px;
   }
 }
+
 @media (min-width: 1700px) {
   #videos-profilepic-username {
     margin-top: 18vh;
     margin-right: 550px;
   }
 }
-
-
-
 
 @media (min-width: 0px) {
   #videos-likes {
@@ -776,38 +661,6 @@ margin-top: -30vh;
   }
 }
 
-
-/* 
-@media (min-width: 0px) {
-  #comments-container {
-    margin-left: 0px;
-    margin-right: 0px;
-  }
-}
-
-@media (min-width: 992px) {
-  #comments-container {
-    margin-left: 210px;
-    margin-right: 210px;
-  }
-}
-
-@media (min-width: 1300px) {
-  #comments-container {
-    margin-left: 400px;
-    margin-right: 400px;
-  }
-}
-
-@media (min-width: 1700px) {
-  #comments-container {
-    margin-left: 600px;
-    margin-right: 600px;
-  }
-} */
-
-
-
 @media (min-width: 0px) {
   #password-reset-container {
     width: 100%;
@@ -818,6 +671,7 @@ margin-top: -30vh;
     width: 100%;
   }
 }
+
 @media (min-width: 800px) {
   #password-reset-container {
     width: 100%;
@@ -827,6 +681,7 @@ margin-top: -30vh;
     width: 70%;
   }
 }
+
 @media (min-width: 1200px) {
   #password-reset-container {
     width: 70%;
@@ -838,6 +693,7 @@ margin-top: -30vh;
     width: 70%;
   }
 }
+
 @media (min-width: 1600px) {
   #password-reset-container {
     width: 50%;
@@ -847,9 +703,6 @@ margin-top: -30vh;
     width: 70%;
   }
 }
-
-
-
 
 @media (min-width: 0px) {
   #video-card {
